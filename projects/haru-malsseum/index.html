@@ -7,26 +7,32 @@
   <meta name="theme-color" content="#f6f3fa">
   <title>하루말씀 · 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/experience.css">
+  <script src="../../assets/experience.js" defer></script>
 </head>
-<body>
+<body class="page-detail">
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="top shell">
-    <a class="brand" href="../../"><span class="mark" aria-hidden="true"></span>개발 포트폴리오</a>
+    <a class="brand" href="../../" aria-label="noobcooder1 홈"><span class="mark" aria-hidden="true"></span>noobcooder1</a>
     <nav aria-label="주 메뉴">
-      <a href="../../#projects">프로젝트</a>
       <a href="../../#about">소개</a>
-      <a class="nav-pdf" href="../../assets/haru-malsseum-portfolio.pdf" download>PDF 다운로드</a>
+      <a href="../">프로젝트</a>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>모션 효과</button>
     </nav>
   </header>
   <main class="shell" id="main" tabindex="-1">
     <div class="detail-hero">
       <header class="detail-title">
-        <p class="eyebrow">프로젝트 사례</p>
-        <h1>하루말씀</h1>
-        <p class="lead">읽은 구절을 기록으로 남기는 성경 웹 앱</p>
-        <ul class="tags" aria-label="사용 기술"><li>JavaScript</li><li>Node.js</li><li>SQLite</li></ul>
+        <p class="eyebrow" data-enter>프로젝트 사례</p>
+        <h1 data-enter>하루말씀</h1>
+        <p class="lead" data-enter>읽은 구절을 기록으로 남기는 성경 웹 앱</p>
+        <div class="detail-actions" data-enter>
+          <ul class="tags" aria-label="사용 기술"><li>JavaScript</li><li>Node.js</li><li>SQLite</li></ul>
+          <a class="button outline" href="../../assets/haru-malsseum-portfolio.pdf" download>PDF 다운로드</a>
+        </div>
       </header>
-      <div class="capture-grid" aria-label="하루말씀 모바일 사용 흐름">
+      <div class="capture-grid" aria-label="하루말씀 모바일 사용 흐름" data-reveal>
         <figure><img src="../../assets/haru-reader.webp" width="780" height="1576" alt="모바일 성경 화면에서 영어 시편 23편 1절을 선택한 모습" fetchpriority="high"><figcaption>구절 고르기</figcaption></figure>
         <figure><img src="../../assets/haru-diary.webp" width="780" height="688" alt="샘플 일기의 제목과 본문 아래 영어 시편 23편 1절이 표시된 모습"><figcaption>기록 다시 열기 · 샘플 데이터</figcaption></figure>
       </div>
@@ -40,7 +46,7 @@
         <a href="#verification">검증과 남은 과제</a>
       </nav>
       <div class="case-content">
-        <section id="overview" aria-labelledby="overview-title">
+        <section data-reveal id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">배경과 역할</h2>
           <p>일상에서 성경을 더 자주 읽고, 읽은 위치와 그때의 생각을 함께 남기고 싶어서 시작했습니다. 한국어·영어·일본어 성경의 읽기와 검색, 영어·일본어 학습 도움말, 찬송가, 구절을 연결한 성경일기를 로컬 앱으로 구현했습니다.</p>
           <dl class="role-list">
@@ -48,7 +54,7 @@
             <div><dt>AI 협업</dt><dd>자료 조사와 변환, 로컬 앱 코드 작성과 동작 검증에 AI를 활용했습니다.</dd></div>
           </dl>
         </section>
-        <section id="diary" aria-labelledby="diary-title">
+        <section data-reveal id="diary" aria-labelledby="diary-title">
           <h2 id="diary-title">구절과 일기 저장</h2>
           <p>같은 장절 번호라도 판본에 따라 본문이 달라집니다. 일기에 구절 위치를 남길 때 판본을 함께 보관하고, 나중에 그때 읽은 본문을 다시 볼 수 있도록 원문도 함께 저장했습니다.</p>
           <ol class="process" aria-label="일기 저장 과정">
@@ -58,14 +64,14 @@
           </ol>
           <p>다시 열 때 서버는 요청한 계정이 해당 일기의 소유자인지 확인합니다. 화면을 새로고침한 뒤 기록을 다시 열고, 다른 계정에서는 같은 일기에 접근할 수 없는지 로컬에서 확인했습니다.</p>
         </section>
-        <section id="editions" aria-labelledby="editions-title">
+        <section data-reveal id="editions" aria-labelledby="editions-title">
           <h2 id="editions-title">판본별 장절 대응</h2>
           <p>영어·일본어 성경의 ‘해석 보기’는 원문 아래에 대응하는 개역한글판 본문을 표시합니다. 판본에 따라 절이 합쳐지거나 다른 장에 실리고, 시편에는 절 번호가 없는 표제도 있습니다.</p>
           <div class="case-callout"><p><strong>예시.</strong> 영어 WEBP의 로마서 14장 24~26절은 개역한글 16장 25~27절에 연결합니다.</p></div>
           <p>각 원문 항목에 고유한 행 식별자를 사용합니다. 병합되거나 위치가 다른 절은 대응 지점을 명시하고, 판단이 어려운 항목은 안내와 함께 한국어 본문을 확인할 경로를 제공합니다.</p>
           <p>프로젝트 검증 기록에서 영어·일본어 원문 <strong>62,137개 행</strong>의 연결에 쓰인 행 식별자와 표시 본문을 검사했습니다. 표제, 빈 본문, 일부 장절 경계는 별도로 확인했습니다.</p>
         </section>
-        <section id="verification" aria-labelledby="verification-title">
+        <section data-reveal id="verification" aria-labelledby="verification-title">
           <h2 id="verification-title">검증과 남은 과제</h2>
           <dl class="checks">
             <div><dt>일기 보존</dt><dd>샘플 일기 저장 요청은 <code>201</code>로 성공했고, 새로고침 뒤 글과 원문이 남았습니다.</dd></div>
@@ -77,6 +83,6 @@
       </div>
     </div>
   </main>
-  <footer class="footer shell"><a href="../../#projects">프로젝트 목록</a><a href="../../assets/haru-malsseum-portfolio.pdf" download>하루말씀 PDF 다운로드</a></footer>
+  <footer class="footer shell"><a href="../">프로젝트 목록</a><a href="../../assets/haru-malsseum-portfolio.pdf" download>하루말씀 PDF 다운로드</a></footer>
 </body>
 </html>
