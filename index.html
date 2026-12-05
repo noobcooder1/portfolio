@@ -35,16 +35,21 @@
         </div>
       </div>
       <div class="board-wrap" data-enter>
-        <div class="profile-board" data-tilt>
+        <div class="profile-board">
           <div class="board-orbit" aria-hidden="true"><span></span></div>
-          <div class="board-window">
-            <p class="board-heading"><span aria-hidden="true"></span>개발 노트</p>
-            <ol class="board-flow">
-              <li><span class="board-symbol" aria-hidden="true">?</span>문제를 발견하기</li>
-              <li><span class="board-symbol" aria-hidden="true">{ }</span>기능으로 구체화하기</li>
-              <li><span class="board-symbol" aria-hidden="true">✓</span>동작을 확인하기</li>
-            </ol>
+          <div class="board-scene" id="development-note">
+            <div class="board-plane board-plane-back" aria-hidden="true"></div>
+            <div class="board-plane board-plane-middle" aria-hidden="true"></div>
+            <div class="board-window">
+              <p class="board-heading"><span aria-hidden="true"></span>개발 노트</p>
+              <ol class="board-flow">
+                <li><span class="board-symbol" aria-hidden="true">?</span>문제를 발견하기</li>
+                <li><span class="board-symbol" aria-hidden="true">{ }</span>기능으로 구체화하기</li>
+                <li><span class="board-symbol" aria-hidden="true">✓</span>동작을 확인하기</li>
+              </ol>
+            </div>
           </div>
+          <button class="board-toggle" type="button" data-board-toggle aria-controls="development-note" aria-pressed="false" hidden>레이어 펼치기</button>
         </div>
       </div>
     </section>

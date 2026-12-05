@@ -53,22 +53,29 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
 }
 
-for (const surface of document.querySelectorAll('[data-tilt]')) {
-  const boundary = surface.parentElement;
+const boardToggle = document.querySelector('[data-board-toggle]');
+if (boardToggle) {
+  const board = boardToggle.parentElement;
+  boardToggle.hidden = false;
 
-  boundary.addEventListener('pointermove', event => {
-    if (root.dataset.motion !== 'on' || !finePointer.matches || event.pointerType === 'touch') return;
-
-    const bounds = boundary.getBoundingClientRect();
-    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-    surface.style.setProperty('--tilt-x', String(-vertical * 9) + 'deg');
-    surface.style.setProperty('--tilt-y', String(horizontal * 9) + 'deg');
+  boardToggle.addEventListener('click', () => {
+    const expanded = board.toggleAttribute('data-expanded');
+    boardToggle.setAttribute('aria-pressed', String(expanded));
   });
 
-  boundary.addEventListener('pointerleave', () => {
-    surface.style.removeProperty('--tilt-x');
-    surface.style.removeProperty('--tilt-y');
+  board.addEventListener('pointermove', event => {
+    if (root.dataset.motion !== 'on' || !finePointer.matches || event.pointerType === 'touch') return;
+
+    const bounds = board.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+    board.style.setProperty('--tilt-x', `${-vertical * 16}deg`);
+    board.style.setProperty('--tilt-y', `${horizontal * 18}deg`);
+  });
+
+  board.addEventListener('pointerleave', () => {
+    board.style.removeProperty('--tilt-x');
+    board.style.removeProperty('--tilt-y');
   });
 }
 
