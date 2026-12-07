@@ -1,0 +1,14 @@
+@view-transition {
+  navigation: auto;
+}
+
+:root { view-transition-name: none; }
+
+:root[data-motion="on"] [data-project-transition="haru-malsseum"] {
+  view-transition-name: haru-project;
+}
+
+::view-transition-group(haru-project) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(.23, .74, .24, 1);
+}

@@ -45,37 +45,46 @@ if ('IntersectionObserver' in window) {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
-      if (root.dataset.motion === 'on') element.dataset.revealed = '';
+      if (root.dataset.motion === 'on') {
+        if (element.hasAttribute('data-reveal')) element.dataset.revealed = '';
+        if (element.hasAttribute('data-trace')) element.dataset.traced = '';
+      }
       revealObserver.unobserve(element);
     }
   }, { threshold: 0.13 });
 
-  document.querySelectorAll('[data-reveal]').forEach(element => revealObserver.observe(element));
+  document.querySelectorAll('[data-reveal], [data-trace]').forEach(element => revealObserver.observe(element));
 }
 
-const boardToggle = document.querySelector('[data-board-toggle]');
-if (boardToggle) {
-  const board = boardToggle.parentElement;
-  boardToggle.hidden = false;
+for (const object of document.querySelectorAll('[data-motion-object]')) {
+  const stage = object.querySelector('[data-object-stage]');
+  const toggle = object.querySelector('[data-object-toggle]');
+  const front = object.querySelector('[data-object-front]');
+  const back = object.querySelector('[data-object-back]');
+  toggle.hidden = false;
+  stage.dataset.interactive = '';
 
-  boardToggle.addEventListener('click', () => {
-    const expanded = board.toggleAttribute('data-expanded');
-    boardToggle.setAttribute('aria-pressed', String(expanded));
+  toggle.addEventListener('click', () => {
+    const open = object.toggleAttribute('data-object-open');
+    toggle.setAttribute('aria-pressed', String(open));
+    front.setAttribute('aria-hidden', String(open));
+    back.setAttribute('aria-hidden', String(!open));
   });
+  stage.addEventListener('click', () => toggle.click());
+}
 
-  board.addEventListener('pointermove', event => {
+for (const card of document.querySelectorAll('[data-card-light]')) {
+  card.addEventListener('pointermove', event => {
     if (root.dataset.motion !== 'on' || !finePointer.matches || event.pointerType === 'touch') return;
 
-    const bounds = board.getBoundingClientRect();
-    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-    board.style.setProperty('--tilt-x', `${-vertical * 16}deg`);
-    board.style.setProperty('--tilt-y', `${horizontal * 18}deg`);
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--light-x', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--light-y', `${event.clientY - bounds.top}px`);
   });
 
-  board.addEventListener('pointerleave', () => {
-    board.style.removeProperty('--tilt-x');
-    board.style.removeProperty('--tilt-y');
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--light-x');
+    card.style.removeProperty('--light-y');
   });
 }
 

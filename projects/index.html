@@ -8,6 +8,8 @@
   <title>프로젝트 · 개발 포트폴리오</title>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/experience.css">
+  <link rel="stylesheet" href="../assets/objects.css">
+  <link rel="stylesheet" href="../assets/project-transition.css">
   <script src="../assets/experience.js" defer></script>
 </head>
 <body class="page-projects">
@@ -27,21 +29,31 @@
     </section>
     <ul class="projects-grid" aria-label="프로젝트 목록">
       <li data-reveal>
-        <article class="project-card">
-          <a class="project-card-link" href="./haru-malsseum/" aria-labelledby="haru-card-title haru-card-action">
-            <div class="project-card-media">
-              <img src="../assets/haru-reader.webp" width="780" height="1576" alt="하루말씀의 모바일 화면에서 영어 시편 23편 1절을 고른 모습" fetchpriority="high">
+        <article class="project-card" data-project-transition="haru-malsseum" data-card-light aria-labelledby="haru-card-title">
+          <div class="project-flip" data-motion-object>
+            <div class="flip-stage" id="haru-card-preview" data-object-stage>
+              <div class="flip-object">
+                <div class="flip-side flip-front" data-object-front>
+                  <img src="../assets/haru-reader.webp" width="780" height="1576" alt="하루말씀의 모바일 화면에서 영어 시편 23편 1절을 고른 모습" fetchpriority="high">
+                </div>
+                <div class="flip-side flip-back" data-object-back aria-hidden="true">
+                  <span class="book-label">일기 저장 흐름</span>
+                  <strong>브라우저 → 서버 → SQLite</strong>
+                  <p>선택한 구절과 일기 본문을 함께 저장합니다.</p>
+                </div>
+              </div>
             </div>
-            <div class="project-card-content">
-              <p class="eyebrow">풀스택 웹 앱</p>
-              <h2 id="haru-card-title">하루말씀</h2>
-              <p>세 언어로 성경을 읽고, 선택한 구절을 일기에 연결합니다.</p>
-            </div>
-            <div class="project-card-meta">
-              <ul class="tags" aria-label="사용 기술"><li>JavaScript</li><li>Node.js</li><li>SQLite</li></ul>
-              <span class="project-card-cta" id="haru-card-action">프로젝트 상세 보기</span>
-            </div>
-          </a>
+            <button class="object-toggle" type="button" data-object-toggle aria-controls="haru-card-preview" aria-pressed="false" hidden>카드 뒤집기</button>
+          </div>
+          <div class="project-card-content">
+            <p class="eyebrow">풀스택 웹 앱</p>
+            <h2 id="haru-card-title">하루말씀</h2>
+            <p>세 언어로 성경을 읽고, 선택한 구절을 일기에 연결합니다.</p>
+          </div>
+          <div class="project-card-meta">
+            <ul class="tags" aria-label="사용 기술"><li>JavaScript</li><li>Node.js</li><li>SQLite</li></ul>
+            <a class="project-card-cta" id="haru-card-action" href="./haru-malsseum/" aria-labelledby="haru-card-title haru-card-action">프로젝트 상세 보기</a>
+          </div>
         </article>
       </li>
     </ul>

@@ -8,6 +8,8 @@
   <title>하루말씀 · 개발 포트폴리오</title>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="../../assets/experience.css">
+  <link rel="stylesheet" href="../../assets/process-motion.css">
+  <link rel="stylesheet" href="../../assets/project-transition.css">
   <script src="../../assets/experience.js" defer></script>
 </head>
 <body class="page-detail">
@@ -23,7 +25,7 @@
   </header>
   <main class="shell" id="main" tabindex="-1">
     <div class="detail-hero">
-      <header class="detail-title">
+      <header class="detail-title" data-project-transition="haru-malsseum">
         <p class="eyebrow" data-enter>프로젝트 사례</p>
         <h1 data-enter>하루말씀</h1>
         <p class="lead" data-enter>읽은 구절을 기록으로 남기는 성경 웹 앱</p>
@@ -57,7 +59,7 @@
         <section data-reveal id="diary" aria-labelledby="diary-title">
           <h2 id="diary-title">구절과 일기 저장</h2>
           <p>같은 장절 번호라도 판본에 따라 본문이 달라집니다. 일기에 구절 위치를 남길 때 판본을 함께 보관하고, 나중에 그때 읽은 본문을 다시 볼 수 있도록 원문도 함께 저장했습니다.</p>
-          <ol class="process" aria-label="일기 저장 과정">
+          <ol class="process" role="list" aria-label="일기 저장 과정" data-trace>
             <li><strong>브라우저</strong><span>일기 내용과 선택한 구절을 <code>POST /api/diary</code>로 전송</span></li>
             <li><strong>Node.js 서버</strong><span>로그인 상태를 확인하고 성경 데이터에서 해당 판본의 원문을 조회</span></li>
             <li><strong>SQLite</strong><span>일기, 구절 정보, 계정 식별자를 저장</span></li>

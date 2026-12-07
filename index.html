@@ -8,6 +8,7 @@
   <title>noobcooder1 · 개발 포트폴리오</title>
   <link rel="stylesheet" href="./assets/style.css">
   <link rel="stylesheet" href="./assets/experience.css">
+  <link rel="stylesheet" href="./assets/objects.css">
   <script src="./assets/experience.js" defer></script>
 </head>
 <body class="page-home">
@@ -24,9 +25,9 @@
     <section class="profile-hero" id="about" aria-labelledby="intro-title">
       <div class="profile-intro">
         <p class="eyebrow" data-enter>컴퓨터소프트웨어 전공</p>
-        <h1 id="intro-title" data-enter>
-          <span class="greeting">안녕하세요,</span>
-          <strong>noobcooder1<span class="period" aria-hidden="true">.</span></strong><span class="sr-only">입니다.</span>
+        <h1 id="intro-title" class="masked-title">
+          <span class="title-mask"><span class="greeting">안녕하세요,</span></span>
+          <span class="title-mask"><strong>noobcooder1<span class="period" aria-hidden="true">.</span></strong></span><span class="sr-only">입니다.</span>
         </h1>
         <p class="lead" data-enter>웹 개발을 공부합니다. 일상에서 발견한 불편을 기능으로 만들고, 화면에서 데이터가 저장되기까지 어떤 일이 일어나는지 확인합니다.</p>
         <div class="profile-actions" data-enter>
@@ -34,23 +35,24 @@
           <a class="text-link" href="#approach">개발 방식 보기</a>
         </div>
       </div>
-      <div class="board-wrap" data-enter>
-        <div class="profile-board">
-          <div class="board-orbit" aria-hidden="true"><span></span></div>
-          <div class="board-scene" id="development-note">
-            <div class="board-plane board-plane-back" aria-hidden="true"></div>
-            <div class="board-plane board-plane-middle" aria-hidden="true"></div>
-            <div class="board-window">
-              <p class="board-heading"><span aria-hidden="true"></span>개발 노트</p>
-              <ol class="board-flow">
-                <li><span class="board-symbol" aria-hidden="true">?</span>문제를 발견하기</li>
-                <li><span class="board-symbol" aria-hidden="true">{ }</span>기능으로 구체화하기</li>
-                <li><span class="board-symbol" aria-hidden="true">✓</span>동작을 확인하기</li>
-              </ol>
+      <div class="hero-book" data-motion-object data-enter>
+        <div class="book-stage" id="development-note" data-object-stage>
+          <div class="book-object">
+            <div class="book-page" data-object-back aria-hidden="true">
+              <span class="book-label">첫 프로젝트</span>
+              <strong>하루말씀</strong>
+              <p>성경 읽기와 기록을 한곳에.</p>
+            </div>
+            <div class="book-cover">
+              <div class="book-cover-front" data-object-front>
+                <span class="book-label">noobcooder1</span>
+                <strong>개발 노트</strong>
+              </div>
+              <div class="book-cover-back" aria-hidden="true"></div>
             </div>
           </div>
-          <button class="board-toggle" type="button" data-board-toggle aria-controls="development-note" aria-pressed="false" hidden>레이어 펼치기</button>
         </div>
+        <button class="object-toggle" type="button" data-object-toggle aria-controls="development-note" aria-pressed="false" hidden>책장 열기</button>
       </div>
     </section>
     <section class="approach-section" id="approach" aria-labelledby="approach-title">
@@ -58,7 +60,7 @@
         <h2 id="approach-title">제가 개발하는 방식</h2>
         <p>아이디어를 실제로 써 볼 수 있는 기능으로 옮기며 배웁니다.</p>
       </header>
-      <div class="approach-notes">
+      <div class="approach-notes" data-reveal-sequence>
         <details class="approach-note" name="approach" open data-reveal>
           <summary>사용하면서 문제를 발견합니다 <span aria-hidden="true"></span></summary>
           <p>어떤 상황에서 불편했는지 적고, 필요한 기능과 우선순위를 정합니다. 하루말씀은 읽은 구절과 그때의 생각을 한곳에 남기고 싶어서 시작했습니다.</p>
