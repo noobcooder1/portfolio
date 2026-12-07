@@ -13,7 +13,26 @@
 }
 
 ::view-transition-group(haru-project),
-::view-transition-group(gyuple-project) {
+::view-transition-group(gyuple-project),
+::view-transition-group(portfolio-intro),
+::view-transition-group(portfolio-approach),
+::view-transition-group(portfolio-projects) {
   animation-duration: 460ms;
   animation-timing-function: cubic-bezier(.23, .74, .24, 1);
+}
+
+:root[data-motion="on"] [data-project-transition="profile-intro"] {
+  view-transition-name: portfolio-intro;
+}
+
+:root[data-motion="on"] [data-project-transition="profile-approach"] {
+  view-transition-name: portfolio-approach;
+}
+
+:root[data-motion="on"] [data-project-transition="project-index"] {
+  view-transition-name: portfolio-projects;
+}
+
+:root .page-home [data-book-page]:not([data-book-destination]) {
+  view-transition-name: none;
 }
