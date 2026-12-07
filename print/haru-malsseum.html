@@ -54,6 +54,11 @@
     .stat p + p { margin-top: 1.2mm; }
     .stat strong { font-size: 16pt; }
     .credit { margin-top: 2.2mm; font-size: 9.5pt; color: #5b4b68; }
+    .web-captures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin-bottom: 8mm; }
+    .web-captures img { height: 52mm; object-fit: contain; border: .3mm solid #d8cce3; border-radius: 3mm; background: #fbf9fd; }
+    .web-motions { margin-bottom: 4mm; }
+    .web-motions > div { display: grid; grid-template-columns: 31mm 1fr; gap: 4mm; padding: 2.7mm 0; border-top: .24mm solid #e0d7e8; }
+    .web-foot-links { display: flex; gap: 5mm; }
   </style>
 </head>
 <body>
@@ -83,7 +88,7 @@
       <div><dt>본인 기여</dt><dd>지원 언어와 기능 범위를 정하고, 가사·악보·음원 중 실제 제공 가능한 자료를 기준으로 찬송가를 선별하도록 요구했습니다. 읽기와 학습 화면에서 발견한 문제와 개선 요구를 기록했습니다.</dd></div>
       <div><dt>AI 협업</dt><dd>자료 조사와 변환, 로컬 앱 코드 작성과 동작 검증에 AI를 활용했습니다.</dd></div>
     </dl>
-    <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/">웹 프로젝트 상세 보기</a><span>1 / 3</span></footer>
+    <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/">웹 프로젝트 상세 보기</a><span>1 / 4</span></footer>
   </section>
   <section class="sheet" aria-labelledby="diary-title">
     <header class="mast"><span>하루말씀</span><span>구현과 검증</span></header>
@@ -109,7 +114,7 @@
         <div><dt>다른 계정 <code>404</code></dt><dd>같은 기록은 조회할 수 없었고, 다른 계정의 기록 목록에도 나타나지 않았습니다.</dd></div>
       </dl>
     </div>
-    <footer class="foot"><span>시편 23편 1절 · World English Bible Protestant Edition</span><span>2 / 3</span></footer>
+    <footer class="foot"><span>시편 23편 1절 · World English Bible Protestant Edition</span><span>2 / 4</span></footer>
   </section>
   <section class="sheet" aria-labelledby="editions-title">
     <header class="mast"><span>하루말씀</span><span>데이터 설계</span></header>
@@ -140,7 +145,36 @@
       <p>390px 모바일과 1,366px PC에서 읽기·학습·저장 흐름을 로컬에서 확인했습니다. 다음 단계는 공개 데모를 준비하고 실제 사용 흐름을 평가하는 일입니다.</p>
       <p class="credit">검증 근거 · 프로젝트 README와 성경 데이터 검증 문서</p>
     </div>
-    <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/#editions">웹 프로젝트 상세 보기</a><span>3 / 3</span></footer>
+    <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/#editions">웹 프로젝트 상세 보기</a><span>3 / 4</span></footer>
+  </section>
+  <section class="sheet" aria-labelledby="web-title">
+    <header class="mast"><span>개발 포트폴리오</span><span>웹 탐색과 모션</span></header>
+    <div class="chapter">
+      <p class="kicker">홈 → 프로젝트 목록 → 하루말씀 상세</p>
+      <h2 id="web-title">포트폴리오 탐색과 상호작용</h2>
+      <p>개발자 소개에서 시작해 프로젝트 목록을 거쳐 하루말씀의 구현 사례와 검증 기록을 볼 수 있습니다. 포트폴리오 웹은 GitHub Pages에 공개했습니다.</p>
+    </div>
+    <div class="web-captures">
+      <figure>
+        <img src="./portfolio-book-open.png" alt="홈에서 개발 노트의 표지를 열어 하루말씀을 소개하는 첫 장을 펼친 모습">
+        <figcaption>홈 · 개발 노트를 펼친 상태</figcaption>
+      </figure>
+      <figure>
+        <img src="./portfolio-card-back.png" alt="하루말씀 프로젝트 카드를 뒤집어 브라우저, 서버, SQLite 순서의 일기 저장 흐름을 표시한 모습">
+        <figcaption>프로젝트 목록 · 카드 뒷면</figcaption>
+      </figure>
+    </div>
+    <h3>화면별 모션</h3>
+    <dl class="web-motions">
+      <div><dt>홈</dt><dd>소개 제목은 한 줄씩 올라오고, 개발 방식은 스크롤할 때 순서대로 나타납니다. 개발 노트는 책등을 축으로 3D 회전합니다.</dd></div>
+      <div><dt>프로젝트 목록</dt><dd>포인터를 따라 카드 위의 빛이 움직입니다. 카드를 뒤집으면 기술 구조가 나오고, 상세 보기 링크를 누르면 카드가 상세 화면으로 이어집니다.</dd></div>
+      <div><dt>프로젝트 상세</dt><dd>일기 저장 과정에 들어오면 브라우저, 서버, SQLite를 잇는 선이 순서대로 그려집니다.</dd></div>
+    </dl>
+    <p>책과 카드는 마우스, 터치, 키보드로 조작할 수 있습니다. 사이트 상단에서 모션을 끌 수 있으며, 카드 확대 전환은 View Transition을 지원하는 브라우저에서 재생됩니다.</p>
+    <footer class="foot">
+      <div class="web-foot-links"><a href="https://noobcooder1.github.io/portfolio/">포트폴리오 홈</a><a href="https://noobcooder1.github.io/portfolio/projects/">프로젝트 목록</a></div>
+      <span>4 / 4</span>
+    </footer>
   </section>
 </body>
 </html>
