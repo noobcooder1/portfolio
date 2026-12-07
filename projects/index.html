@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="noobcooder1의 개발 포트폴리오 프로젝트 목록. 하루말씀의 설계, 구현, 검증 과정을 소개합니다.">
+  <meta name="description" content="noobcooder1의 개발 포트폴리오. 하루말씀과 규플의 설계, 구현, 검증 과정을 소개합니다.">
   <meta name="theme-color" content="#f6f3fa">
   <title>프로젝트 · 개발 포트폴리오</title>
   <link rel="stylesheet" href="../assets/style.css">
@@ -53,6 +53,34 @@
           <div class="project-card-meta">
             <ul class="tags" aria-label="사용 기술"><li>JavaScript</li><li>Node.js</li><li>SQLite</li></ul>
             <a class="project-card-cta" id="haru-card-action" href="./haru-malsseum/" aria-labelledby="haru-card-title haru-card-action">프로젝트 상세 보기</a>
+          </div>
+        </article>
+      </li>
+      <li data-reveal>
+        <article class="project-card" data-project-transition="gyuple" data-card-light aria-labelledby="gyuple-card-title">
+          <div class="project-flip" data-motion-object>
+            <div class="flip-stage" id="gyuple-card-preview" data-object-stage>
+              <div class="flip-object">
+                <div class="flip-side flip-front" data-object-front>
+                  <img src="../assets/gyuple-lp.webp" width="780" height="1688" alt="규플의 모바일 LP 감상 화면. 레코드 아래에 시간에 맞춰 강조된 가사가 보입니다.">
+                </div>
+                <div class="flip-side flip-back" data-object-back aria-hidden="true">
+                  <span class="book-label">재생 대기열</span>
+                  <strong>A → X → Y → B</strong>
+                  <p>끼워 넣은 X와 Y를 다 들으면 원래 목록의 다음 곡 B로 돌아갑니다.</p>
+                </div>
+              </div>
+            </div>
+            <button class="object-toggle" type="button" data-object-toggle aria-controls="gyuple-card-preview" aria-pressed="false" hidden>카드 뒤집기</button>
+          </div>
+          <div class="project-card-content">
+            <p class="eyebrow">개인용 미디어 플레이어</p>
+            <h2 id="gyuple-card-title">규플</h2>
+            <p>내 폴더의 음악과 영상을 모바일과 PC 브라우저에서 재생합니다.</p>
+          </div>
+          <div class="project-card-meta">
+            <ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Fastify</li><li>SQLite</li></ul>
+            <a class="project-card-cta" id="gyuple-card-action" href="./gyuple/" aria-labelledby="gyuple-card-title gyuple-card-action">프로젝트 상세 보기</a>
           </div>
         </article>
       </li>

@@ -8,7 +8,12 @@
   view-transition-name: haru-project;
 }
 
-::view-transition-group(haru-project) {
+:root[data-motion="on"] [data-project-transition="gyuple"] {
+  view-transition-name: gyuple-project;
+}
+
+::view-transition-group(haru-project),
+::view-transition-group(gyuple-project) {
   animation-duration: 460ms;
   animation-timing-function: cubic-bezier(.23, .74, .24, 1);
 }

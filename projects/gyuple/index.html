@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="규플(GYUPLE) 개발 사례. 개인용 웹 플레이어의 재생 대기열 설계, 싱크 가사, 미디어 스트리밍과 검증 기록을 소개합니다.">
+  <meta name="theme-color" content="#f6f3fa">
+  <title>규플 · 개발 포트폴리오</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/experience.css">
+  <link rel="stylesheet" href="../../assets/process-motion.css">
+  <link rel="stylesheet" href="../../assets/project-transition.css">
+  <link rel="stylesheet" href="../../assets/gyuple-case.css">
+  <script src="../../assets/experience.js" defer></script>
+</head>
+<body class="page-detail">
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="top shell">
+    <a class="brand" href="../../" aria-label="noobcooder1 홈"><span class="mark" aria-hidden="true"></span>noobcooder1</a>
+    <nav aria-label="주 메뉴">
+      <a href="../../#about">소개</a>
+      <a href="../">프로젝트</a>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>모션 효과</button>
+    </nav>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <div class="detail-hero">
+      <header class="detail-title" data-project-transition="gyuple">
+        <p class="eyebrow" data-enter>개인용 미디어 플레이어</p>
+        <h1 data-enter>규플</h1>
+        <p class="lead" data-enter>내 폴더의 음악과 영상을 모바일과 PC 브라우저에서 재생합니다.</p>
+        <div class="detail-actions" data-enter>
+          <ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Fastify</li><li>SQLite</li></ul>
+          <a class="button outline" href="#demo">감상 화면 영상 보기</a>
+        </div>
+      </header>
+      <div class="capture-grid gyuple-captures" role="group" aria-label="규플 모바일 감상 화면 · 샘플 데이터" data-reveal>
+        <figure>
+          <img src="../../assets/gyuple-album.webp" width="780" height="1688" alt="규플의 앨범 보기. 커버 아래에 현재 재생 위치에 해당하는 가사가 강조되어 있습니다." fetchpriority="high">
+          <figcaption>앨범 보기</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/gyuple-lp.webp" width="780" height="1688" alt="같은 곡을 LP 보기로 바꾼 화면. 레코드와 톤암 아래에 가사와 재생 막대가 보입니다.">
+          <figcaption>LP 보기</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="case-layout">
+      <nav class="case-nav" aria-label="프로젝트 상세 목차">
+        <p>프로젝트 상세</p>
+        <a href="#overview">개발 배경과 작업 방식</a>
+        <a href="#queue">재생 대기열 설계</a>
+        <a href="#demo">감상 화면과 싱크 가사</a>
+        <a href="#streaming">파일에서 재생까지</a>
+        <a href="#verification">검증 결과</a>
+      </nav>
+
+      <div class="case-content">
+        <section data-reveal id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">개발 배경과 작업 방식</h2>
+          <p>서버 폴더에 모아 둔 음악과 영상을 휴대폰에서도 감상할 수 있도록 만든 개인용 웹 앱입니다. 음악과 영상을 각각 탐색하고, 즐겨찾기와 플레이리스트를 관리할 수 있습니다.</p>
+          <dl class="role-list">
+            <div><dt>개선 요구</dt><dd>처음에는 일반 목록의 모든 음악이 대기열에 들어갔습니다. 기본 대기열을 비우고, 직접 고른 곡만 보이도록 하는 개선 요구를 기록했습니다.</dd></div>
+            <div><dt>확인 방식</dt><dd>샘플 곡을 재생하면서 다음 곡과 화면에 표시되는 대기열을 확인했습니다. 반복·셔플을 바꿔 보고, 새로고침 뒤에도 추가한 곡이 남는지 검사했습니다.</dd></div>
+          </dl>
+        </section>
+
+        <section data-reveal id="queue" aria-labelledby="queue-title">
+          <h2 id="queue-title">끼워 넣은 곡을 다 들으면 원래 목록으로</h2>
+          <p>A, B, C 순서인 목록을 듣다가 A 재생 중 X와 Y를 대기열에 추가했다고 해볼게요. 규플은 원래 목록의 순서와 그 목록에서 마지막으로 들은 곡 A를 기억합니다. 직접 추가한 곡은 별도의 대기열에 저장합니다.</p>
+          <ol class="process" role="list" aria-label="대기열을 거쳐 원래 목록으로 돌아오는 과정" data-trace>
+            <li><strong>A · 원래 목록</strong><span>A를 재생하며 X와 Y를 차례로 추가합니다.</span></li>
+            <li><strong>X → Y · 대기열</strong><span>추가한 순서대로 재생하고, 재생을 시작한 곡을 대기열에서 뺍니다.</span></li>
+            <li><strong>B · 원래 목록 복귀</strong><span>대기열이 비면 저장해 둔 A 다음의 B를 재생합니다.</span></li>
+          </ol>
+          <p>이 예시는 셔플과 한 곡 반복을 끈 상태입니다. 셔플을 켜도 대기열은 추가 순서대로 재생합니다. 한 곡 반복 중 곡이 자연스럽게 끝나면 현재 곡이 반복되고, 사용자가 다음 곡 버튼을 누르면 대기열의 다음 곡으로 넘어갑니다.</p>
+          <div class="case-callout">
+            <p>브라우저는 일반 재생 순서, 목록의 기준 곡, 남은 대기열을 <code>PUT /api/state</code>로 저장합니다. 새로고침하면 <code>GET /api/state</code>로 SQLite에 저장한 상태를 읽어 복원합니다.</p>
+          </div>
+        </section>
+
+        <section data-reveal id="demo" aria-labelledby="demo-title">
+          <h2 id="demo-title">감상 화면과 싱크 가사</h2>
+          <p>앨범 보기와 LP 보기를 오가도 재생은 계속됩니다. LRC 파일에는 가사 줄마다 재생 시간이 들어 있습니다. 브라우저는 현재 시각에 해당하는 줄을 강조하고, 다른 줄을 누르면 그 시점으로 이동합니다.</p>
+          <figure class="gyuple-demo">
+            <video controls playsinline preload="none" poster="../../assets/gyuple-album.webp" aria-label="규플 샘플 재생 영상">
+              <source src="../../assets/gyuple-demo.mp4" type="video/mp4">
+              <a href="../../assets/gyuple-demo.mp4">규플 샘플 재생 영상 열기</a>
+            </video>
+            <figcaption>
+              <strong>재생 → LP 보기 → 가사로 이동</strong>
+              샘플 곡을 재생한 뒤 LP 보기로 전환하고, 가사 줄을 눌러 재생 위치를 옮기는 화면입니다.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section data-reveal id="streaming" aria-labelledby="streaming-title">
+          <h2 id="streaming-title">파일에서 재생까지</h2>
+          <p>Node.js의 Fastify 서버는 지정한 폴더에서 음악과 영상 파일을 찾아 목록을 만들고, 새로고침하면 추가하거나 변경한 파일을 반영합니다. React 화면에서 항목을 고르면 브라우저의 오디오 또는 비디오 요소가 서버에 파일을 요청합니다.</p>
+          <div class="case-callout">
+            <p>재생 위치를 옮길 때 브라우저는 <code>Range</code> 헤더로 파일의 일부를 요청할 수 있습니다. 서버는 로그인 상태를 확인한 뒤 요청받은 바이트 범위를 <code>206 Partial Content</code>로 돌려줍니다.</p>
+          </div>
+        </section>
+
+        <section data-reveal id="verification" aria-labelledby="verification-title">
+          <h2 id="verification-title">검증 결과</h2>
+          <dl class="checks">
+            <div><dt>대기열과 복귀</dt><dd>샘플 곡을 <strong>A → X → Y → B</strong> 순서로 재생했고, 새로고침 뒤에 아직 재생하지 않은 대기열 항목이 남는 것을 확인했습니다.</dd></div>
+            <div><dt>반복과 셔플</dt><dd>한 곡 반복 중 곡이 끝나도 대기열이 유지됐습니다. 셔플을 켠 상태에서 다음 곡을 눌렀을 때 X, Y 순서로 재생됐습니다.</dd></div>
+            <div><dt>기존 설정 보존</dt><dd>업데이트 후 과거에 자동으로 채워진 대기열만 비우고, 재생 중이던 곡과 위치, 즐겨찾기와 플레이리스트는 복원했습니다.</dd></div>
+            <div><dt>모바일 감상</dt><dd>320px와 390px 브라우저에서 앨범·LP 보기의 조작부에 접근할 수 있었고, 가로 스크롤이 생기지 않았습니다.</dd></div>
+          </dl>
+          <p class="limits">검증과 영상 촬영은 샘플 미디어를 사용한 로컬 환경에서 진행했습니다.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer shell"><a href="../">프로젝트 목록</a><a href="../../">홈으로 돌아가기</a></footer>
+</body>
+</html>

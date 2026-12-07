@@ -1,0 +1,48 @@
+.gyuple-captures {
+  grid-template-columns: repeat(2, minmax(0, 14.5rem));
+  gap: clamp(.7rem, 4vw, 2.5rem);
+  background: linear-gradient(140deg, #eee7f9, #dfd5f1);
+}
+
+.gyuple-captures img { border-width: clamp(.16rem, .7vw, .32rem); }
+
+.gyuple-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  margin-top: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: #f3edf9;
+}
+
+.gyuple-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  border-radius: .65rem;
+  background: #221a32;
+}
+
+.gyuple-demo figcaption {
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.gyuple-demo figcaption strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--ink);
+}
+
+@media (max-width: 34rem) {
+  .gyuple-demo { grid-template-columns: minmax(0, 1fr); }
+
+  .gyuple-demo video {
+    width: min(100%, 15rem);
+    justify-self: center;
+  }
+}
