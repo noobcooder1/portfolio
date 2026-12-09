@@ -192,7 +192,7 @@ export async function createPortfolioScene(
 
   return {
     open(finish: Finish) {
-      start('open', finish, () => engine.playBookOpen(currentOpen()));
+      start('open', finish, () => engine.playBookOpen(currentOpen(), isSingle ? 1 : 0));
     },
     flip(from: number, to: number, index: number, finish: Finish) {
       const direction = to > from ? 1 : -1;

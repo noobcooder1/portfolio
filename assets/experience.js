@@ -40,6 +40,13 @@ window.addEventListener('pageshow', () => {
 });
 applyMotionPreference();
 
+// Navigation still succeeds if the browser abandons a shared transition.
+function ignoreSkippedTransition(event) {
+  event.viewTransition?.ready.catch(() => {});
+}
+window.addEventListener('pageswap', ignoreSkippedTransition);
+window.addEventListener('pagereveal', ignoreSkippedTransition);
+
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {

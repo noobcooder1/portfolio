@@ -585,9 +585,9 @@ export class BookSceneEngine {
     if (divePreset) this.pendingDivePreset = divePreset;
   }
 
-  public playBookOpen(preset: BookOpenPreset): void {
+  public playBookOpen(preset: BookOpenPreset, spread = 0): void {
     this.pendingOpenPreset = preset;
-    this.currentSpreadIndex = 0;
+    this.currentSpreadIndex = spread;
     this.resetToClosedInstant();
     this.lifecycle = 'opening';
     this.activeJob = {

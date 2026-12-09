@@ -93,7 +93,7 @@ if (portfolioBook) {
     if (sceneLoad) return sceneLoad;
 
     const size = pagesPerSpread();
-    const pending = import('./book-scene.js')
+    const pending = import('./book-scene.js?v=studio2')
       .then(({ createPortfolioScene }) => {
         if (sceneLoad !== pending) return;
         return createPortfolioScene(sceneMount, flash, cover, pages, size === 1);
@@ -464,11 +464,6 @@ if (portfolioBook) {
   const motionObserver = new MutationObserver(stopMotionWhenDisabled);
   motionObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
   reducedMotion.addEventListener('change', stopMotionWhenDisabled);
-
-  window.addEventListener('pageswap', event => {
-    // A browser can abandon a cross-document view transition while still following the link.
-    event.viewTransition?.ready.catch(() => {});
-  });
 
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
