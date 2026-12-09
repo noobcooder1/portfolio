@@ -9,15 +9,21 @@
   <link rel="stylesheet" href="./assets/style.css">
   <link rel="stylesheet" href="./assets/experience.css">
   <link rel="stylesheet" href="./assets/project-transition.css">
-  <link rel="stylesheet" href="./assets/portfolio-book.css">
+  <link rel="stylesheet" href="./assets/portfolio-book.css?v=studio">
   <script src="./assets/experience.js" defer></script>
-  <script src="./assets/portfolio-book.js" defer></script>
+  <script type="module" src="./assets/portfolio-book.js?v=studio"></script>
 </head>
 <body class="page-home">
   <a class="skip" href="#main">책으로 건너뛰기</a>
   <main class="book-home" id="main" tabindex="-1">
     <h1 class="sr-only">noobcooder1의 개발 노트</h1>
     <section class="portfolio-book" data-book aria-label="개발 노트">
+      <button class="portfolio-book__closed" type="button" data-book-open aria-label="개발 노트 펼치기" aria-controls="development-note" aria-expanded="false" hidden>
+        <span class="portfolio-book__cover-name">noobcooder1</span>
+        <span class="portfolio-book__cover-title">개발 노트</span>
+        <span class="portfolio-book__cover-caption">웹 개발 포트폴리오</span>
+        <span class="portfolio-book__open-hint" data-book-open-hint>표지를 누르거나 왼쪽으로 밀기 <span aria-hidden="true">←</span></span>
+      </button>
       <div class="portfolio-book__stage" id="development-note" data-book-stage tabindex="0" aria-label="개발 노트 책장" aria-describedby="book-usage">
         <div class="portfolio-book__page portfolio-book__cover" data-book-page data-book-title="개발 노트">
           <p class="portfolio-book__cover-name">noobcooder1</p>
@@ -78,6 +84,10 @@
       </div>
       <span class="sr-only" data-book-announcement role="status"></span>
     </section>
+    <div class="book-scene" data-book-scene aria-hidden="true">
+      <div class="book-scene__canvas" data-book-scene-canvas></div>
+      <div class="book-scene__flash" data-book-scene-flash></div>
+    </div>
   </main>
 </body>
 </html>

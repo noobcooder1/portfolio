@@ -1,0 +1,14 @@
+{
+  "name": "noobcooder1-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/book-motion/portfolio-scene.ts --bundle --format=esm --target=es2022 --minify --legal-comments=eof --outfile=assets/book-scene.js"
+  },
+  "dependencies": {
+    "three": "0.176.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
