@@ -1,8 +1,8 @@
 .page-home {
   overscroll-behavior-x: contain;
-  color: #32233d;
-  background: radial-gradient(ellipse at 53% 28%, #fff9ee 0%, transparent 53%),
-    radial-gradient(ellipse at 48% 86%, #e4d6ec 0%, transparent 57%), #f2ebf3;
+  color: #f0e8ec;
+  background: radial-gradient(ellipse at 50% 64%, #302440 0%, transparent 56%),
+    radial-gradient(ellipse at 50% 0%, #221b2d 0%, transparent 58%), #151221;
 }
 
 .book-home {
@@ -14,19 +14,19 @@
 }
 
 .portfolio-book {
-  --cloth: #4c365a;
+  --cloth: #252132;
   --paper-edge: #d9c8ae;
-  --book-page-height: clamp(27rem, calc(100svh - 7rem), 37rem);
-  --page-x: clamp(1.25rem, 4.4vw, 4.5rem);
+  --book-page-height: clamp(27rem, min(calc(100svh - 7rem), calc((100vw - 7rem) * 2 / 3)), 37rem);
+  --page-x: clamp(1.25rem, 3.65vw, 3.4rem);
   --page-top: clamp(3.8rem, 7vw, 5.4rem);
   --page-bottom: clamp(4.7rem, 7vw, 5.8rem);
   position: relative;
-  width: min(100%, 70rem);
+  width: min(100%, calc(var(--book-page-height) * 1.5 + 1.08rem + 2px));
   padding: .42rem .54rem .8rem;
-  border: 1px solid #34253e;
-  border-radius: .9rem;
-  background: linear-gradient(90deg, #655071, var(--cloth) 46%, #372743 50%, var(--cloth) 54%, #675472);
-  box-shadow: 0 .2rem .4rem #30213c40, 0 1.6rem 3.7rem -.95rem #4e34595c;
+  border: 1px solid #4d4157;
+  border-radius: .68rem;
+  background: linear-gradient(90deg, #3e3548, var(--cloth) 46%, #15111b 50%, var(--cloth) 54%, #3c3446);
+  box-shadow: 0 .2rem .4rem #0007, 0 1.6rem 3.7rem -.95rem #0c0810d9;
 }
 
 .portfolio-book__stage {
@@ -88,66 +88,30 @@
 }
 
 .portfolio-book__cover {
-  color: #fff5e6;
-  border-color: #493056;
-  background: linear-gradient(90deg, #fff1 0 .7rem, #20112826 .74rem .91rem, transparent 1rem),
-    radial-gradient(ellipse at 32% 21%, #755985, transparent 62%),
-    linear-gradient(138deg, #5c3d6e, #382541 88%);
+  border-color: #393243;
+  background: #211d2b;
 }
 
-.portfolio-book__cover::before {
+.portfolio-book__endpaper-art {
   position: absolute;
-  inset: clamp(.75rem, 3vw, 2rem);
-  border: 1px solid #eacbb777;
-  border-radius: .24rem;
-  pointer-events: none;
-  content: "";
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.portfolio-book__cover-name {
-  margin-bottom: .7rem;
-  color: #f0d8cf;
-  font-size: clamp(.85rem, 1.6vw, 1.18rem);
-  font-weight: 700;
-  letter-spacing: .05em;
-}
-
-.portfolio-book__cover-title,
 .portfolio-book h2 {
   font-family: "AppleMyungjo", "Nanum Myeongjo", "Batang", Georgia, serif;
+  font-size: clamp(2rem, 3.35vw, 3.7rem);
+  font-weight: 700;
   line-height: 1.13;
   letter-spacing: -.06em;
   overflow-wrap: anywhere;
 }
 
-.portfolio-book__cover-title {
-  font-size: clamp(2.85rem, 6.8vw, 6.4rem);
-  font-weight: 700;
-}
-
-.portfolio-book h2 {
-  font-size: clamp(2rem, 3.9vw, 4rem);
-  font-weight: 700;
-}
-
-.portfolio-book__intro h2 { font-size: clamp(1.75rem, 3.5vw, 3.65rem); }
-
-.portfolio-book__cover-caption {
-  position: relative;
-  margin-top: 1.1rem;
-  padding-top: 1rem;
-  color: #f1dcde;
-  font-size: clamp(.85rem, 1.5vw, 1.06rem);
-}
-
-.portfolio-book__cover-caption::before {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 2.65rem;
-  height: 1px;
-  background: #e5bcacb1;
-  content: "";
-}
+.portfolio-book__intro h2 { font-size: clamp(1.75rem, 3.25vw, 3.55rem); }
+.portfolio-book__approach h2 { font-size: clamp(1.75rem, 2.65vw, 2.65rem); }
+.portfolio-book__project h2 { font-size: clamp(1.75rem, 2.75vw, 2.85rem); }
 
 .portfolio-book__label {
   margin-bottom: clamp(.5rem, 1.2vw, .9rem);
@@ -368,22 +332,16 @@
 
 .portfolio-book__closed {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: min(75vw, 69svh, 26rem);
+  display: block;
+  width: min(78vw, 25rem, max(10rem, calc((100svh - 9rem) * .75)));
   aspect-ratio: 3 / 4;
-  padding: 2rem 1.45rem 3rem 1.95rem;
-  border: 1px solid #3b2748;
-  border-radius: .32rem .85rem .85rem .32rem;
-  color: #fff1d9;
-  background:
-    linear-gradient(90deg, #180c2278, #b180c132 5%, #1a0f2b4c 7%, transparent 11%),
-    repeating-linear-gradient(127deg, #fff1f008 0 1px, #38204408 1px 3px),
-    linear-gradient(143deg, #5b406e, #362542 65%, #2b1c36);
-  box-shadow: .28rem .28rem 0 -.05rem #f4e6d0, .43rem .47rem 0 -.05rem #bfae97,
-    .55rem .61rem 0 -.05rem #392746, 1.1rem 1.75rem 3.7rem #4c335870;
+  margin-bottom: 4.75rem;
+  padding: 0;
+  border: 1px solid #564a61;
+  border-radius: .32rem .72rem .72rem .32rem;
+  color: #efe4ee;
+  background: #231d2d;
+  box-shadow: .8rem 1.5rem 3.35rem #070509d9;
   cursor: pointer;
   touch-action: pan-y;
   transform-origin: 5% center;
@@ -395,46 +353,72 @@
 .portfolio-book__closed::before,
 .portfolio-book__closed::after {
   position: absolute;
-  inset: 4% 5% 4% 9%;
-  border: 1px solid #dbb57dc2;
-  border-radius: .18rem .53rem .53rem .18rem;
   pointer-events: none;
-  content: '';
+  content: "";
+}
+
+.portfolio-book__closed::before {
+  inset: .62rem -.98rem -.96rem .13rem;
+  border: 1px solid #5a483b;
+  border-bottom: .24rem solid #372c2a;
+  border-radius: .36rem .8rem 1rem .6rem;
+  background:
+    linear-gradient(90deg, #2b2029 1%, #5c453230 23%, #e3bb8650 82%, #392c2b 100%),
+    repeating-linear-gradient(0deg, #4d392d 0 1px, #806247 1px 2px, #644933 2px 3px, #947656 3px 4px);
+  box-shadow: .15rem .2rem 0 #261e26, .45rem .7rem 1.45rem #08060bc7;
 }
 
 .portfolio-book__closed::after {
-  inset: 5.2% 6.5% 5.2% 10.5%;
-  border-color: #dbb57d59;
+  inset: .8rem -.9rem .08rem auto;
+  width: .9rem;
+  border-right: 1px solid #4a3a34;
+  border-radius: 0 .65rem .52rem 0;
+  background:
+    radial-gradient(ellipse at 12% 74%, #9f78bc66, transparent 20%),
+    linear-gradient(0deg, #3221269e, transparent 33%, #95795a26 68%, #3a2d33 100%),
+    repeating-linear-gradient(90deg, #584334 0 1px, #77604a 1px 2px, #594234 2px 3px);
+}
+
+.portfolio-book__closed-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
 }
 
 .portfolio-book__closed:hover,
 .portfolio-book__closed:focus-visible {
-  box-shadow: .28rem .28rem 0 -.05rem #f4e6d0, .43rem .47rem 0 -.05rem #bfae97,
-    .55rem .61rem 0 -.05rem #392746, 1.1rem 1.85rem 4rem #4c33589b;
+  box-shadow: .8rem 1.5rem 3.6rem #170e23ef;
 }
 
-.portfolio-book__closed .portfolio-book__cover-title {
-  color: inherit;
-  font-size: clamp(2rem, 7.2vw, 4.35rem);
-  white-space: nowrap;
-}
-
-.portfolio-book__closed .portfolio-book__cover-name,
-.portfolio-book__closed .portfolio-book__cover-caption {
-  color: #eccb9f;
+.portfolio-book__closed:focus-visible {
+  outline: 2px solid #d5b2f7;
+  outline-offset: .48rem;
 }
 
 .portfolio-book__open-hint {
   position: absolute;
-  inset: auto 1.4rem 9% 1.8rem;
-  color: #f3dcb9;
-  font-size: clamp(.72rem, 2.6vw, .92rem);
+  inset: calc(100% + 1.34rem) -.2rem auto;
+  color: #ece2f1;
+  font-size: clamp(.72rem, 2.6vw, .85rem);
+  line-height: 1.4;
+  word-break: keep-all;
   text-align: center;
 }
 
 [data-book-ready][data-book-closed] .portfolio-book__motion {
-  inset: auto 0 -3.25rem auto;
+  inset: auto 0 -.75rem auto;
+  border-color: #665474;
+  background: #252031;
+  color: #e4d6ec;
 }
+
+[data-book-ready][data-book-closed] .portfolio-book__motion:hover { background: #3d2d51; }
 
 .book-scene {
   position: fixed;

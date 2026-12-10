@@ -93,7 +93,7 @@ if (portfolioBook) {
     if (sceneLoad) return sceneLoad;
 
     const size = pagesPerSpread();
-    const pending = import('./book-scene.js?v=studio2')
+    const pending = import('./book-scene.js?v=obsidian')
       .then(({ createPortfolioScene }) => {
         if (sceneLoad !== pending) return;
         return createPortfolioScene(sceneMount, flash, cover, pages, size === 1);

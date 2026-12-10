@@ -46,6 +46,7 @@ interface CloseAnimationJob {
   kind: 'close';
   elapsed: number;
   duration: number;
+  startDepthScale: number;
 }
 
 interface FlipAnimationJob {
@@ -133,8 +134,8 @@ export class BookSceneEngine {
   // Book dimensions
   private pageWidth = 1.95;
   private pageHeight = 2.6;
-  private readonly coverThickness = 0.044;
-  private readonly blockThickness = 0.14;
+  private readonly coverThickness = 0.064;
+  private readonly blockThickness = 0.21;
   private readonly coverOverhang = 0.065;
 
   // Runtime state
@@ -181,8 +182,8 @@ export class BookSceneEngine {
 
     // Scene & Environment
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#171120');
-    this.scene.fog = new THREE.FogExp2('#171120', 0.045);
+    this.scene.background = new THREE.Color('#151221');
+    this.scene.fog = new THREE.FogExp2('#151221', 0.045);
 
     this.envTexture = createStudioEnvTexture();
     this.scene.environment = this.envTexture;
@@ -246,9 +247,9 @@ export class BookSceneEngine {
     // Subtle Studio Floor
     const floorGeo = new THREE.CircleGeometry(14, 64);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: '#24192d',
-      roughness: 0.78,
-      metalness: 0.12,
+      color: '#1c1728',
+      roughness: 0.90,
+      metalness: 0.03,
     });
     this.floorMesh = new THREE.Mesh(floorGeo, floorMat);
     this.floorMesh.rotation.x = -Math.PI / 2;
@@ -299,6 +300,9 @@ export class BookSceneEngine {
 
     this.coverOuterMat = new THREE.MeshStandardMaterial({
       map: this.textures.coverFront,
+      emissive: '#ffffff',
+      emissiveMap: this.textures.coverFront,
+      emissiveIntensity: 0.17,
       bumpMap: this.textures.leatherBump,
       bumpScale: 0.015,
       roughness: coverRoughness,
@@ -314,7 +318,7 @@ export class BookSceneEngine {
     });
 
     this.coverInnerMat = new THREE.MeshStandardMaterial({
-      color: '#1b161e',
+      map: this.textures.coverBack,
       bumpMap: this.textures.paperBump,
       bumpScale: 0.008,
       roughness: 0.85,
@@ -322,8 +326,8 @@ export class BookSceneEngine {
     });
 
     this.coverEdgeMat = new THREE.MeshStandardMaterial({
-      color: '#221923',
-      roughness: 0.6,
+      color: '#191521',
+      roughness: 0.72,
       metalness: 0.22,
     });
 
@@ -516,6 +520,9 @@ export class BookSceneEngine {
 
     const { coverRoughness, coverMetalness, paperRoughness } = this.getMaterialProps();
     this.coverOuterMat.map = this.textures.coverFront;
+    this.coverOuterMat.emissiveMap = this.textures.coverFront;
+    this.coverInnerMat.map = this.textures.coverBack;
+    this.coverInnerMat.needsUpdate = true;
     this.coverOuterMat.roughness = coverRoughness;
     this.coverOuterMat.metalness = coverMetalness;
     this.coverOuterMat.needsUpdate = true;
@@ -616,6 +623,7 @@ export class BookSceneEngine {
       kind: 'close',
       elapsed: 0,
       duration: 0.9,
+      startDepthScale: this.bookRoot.scale.z,
     };
     this.emitSnapshot('책 덮기');
   }
@@ -748,7 +756,7 @@ export class BookSceneEngine {
     this.corePointLight.intensity = 0;
 
     this.particles.setAttractor(new THREE.Vector3(0, 0.2, 0));
-    this.particles.setMode('idle', '#e8c474', 35);
+    this.particles.setMode('idle', '#e6d8ff', 35);
     this.emitSnapshot(null, null);
   }
 
@@ -761,6 +769,7 @@ export class BookSceneEngine {
     this.applyOpenStateGeometry(0);
     this.bookRoot.position.set(-this.pageWidth * 0.5, 0, 0);
     this.bookRoot.rotation.set(0.38, 0.2, 0);
+    this.bookRoot.scale.z = 1;
     this.bookShakeGroup.position.set(0, 0, 0);
     this.camera.fov = 40;
     this.camera.updateProjectionMatrix();
@@ -846,6 +855,7 @@ export class BookSceneEngine {
     this.applyOpenStateGeometry(1);
     this.baseBookPos.set(...preset.bookMotion.endPos);
     this.baseBookRot.set(...preset.bookMotion.endRot);
+    this.bookRoot.scale.z = preset.bookMotion.endDepthScale ?? 1;
     this.applyBookTransform(1);
     this.bookShakeGroup.position.set(0, 0, 0);
     this.rightRestingMat.emissiveIntensity = 0;
@@ -864,11 +874,11 @@ export class BookSceneEngine {
     this.corePointLight.position.set(0, 0.6, 0.2);
     this.keyLight.color.set('#f5e8ff');
     this.keyLight.intensity = 1.75;
-    this.rimLight.color.set('#ffd25a');
+    this.rimLight.color.set('#bd9ef7');
     this.rimLight.intensity = 1.6;
     this.corePointLight.intensity = 0;
     this.bloomPass.strength = 0.25;
-    this.particles.setMode('idle', '#e8c474', 28);
+    this.particles.setMode('idle', '#e6d8ff', 28);
     this.callbacks.onFlashUpdate?.(0, '#ffffff');
   }
 
@@ -906,6 +916,7 @@ export class BookSceneEngine {
     } else if (job.kind === 'close') {
       const t = clamp01(job.elapsed / job.duration);
       const eased = evaluateEasing('easeInOutCubic', t);
+      this.bookRoot.scale.z = lerp(job.startDepthScale, 1, eased);
       this.applyOpenStateGeometry(1 - eased);
       this.applyBookTransform(1 - eased);
       if (t >= 1) {
@@ -935,6 +946,7 @@ export class BookSceneEngine {
         : 0;
     const clampedOpen = clamp01(coverT + overshoot * 0.45);
     this.applyOpenStateGeometry(clampedOpen);
+    this.bookRoot.scale.z = lerp(1, bookMotion.endDepthScale ?? 1, clampedOpen);
 
     // Book vertical drop / stand-up / lerp transform
     let bx = lerp(bookMotion.startPos[0], bookMotion.endPos[0], evaluateEasing('easeOutCubic', rawT));
@@ -953,7 +965,7 @@ export class BookSceneEngine {
     }
 
     if (bookMotion.hoverFloatAmp > 0) {
-      by += Math.sin(this.globalElapsed * bookMotion.hoverFloatSpeed) * bookMotion.hoverFloatAmp * rawT;
+      by += Math.sin(this.globalElapsed * bookMotion.hoverFloatSpeed) * bookMotion.hoverFloatAmp * Math.sin(rawT * Math.PI);
     }
 
     const rotT = evaluateEasing('easeInOutCubic', rawT);
@@ -1098,7 +1110,7 @@ export class BookSceneEngine {
       this.applyOpenStateGeometry(1);
       this.activeJob = null;
       this.lifecycle = 'open';
-      this.particles.setMode('idle', '#e8c474', 36);
+      this.particles.setMode('idle', '#e6d8ff', 36);
       this.portalEffects.updateOpenAura(false, 1, false, '#fff', false, '#fff');
       this.emitSnapshot(null);
     }
@@ -1236,7 +1248,7 @@ export class BookSceneEngine {
       this.activeJob = null;
       this.lifecycle = 'open';
       this.portalEffects.updateFlipScan(false, 1, effects.scanColor);
-      this.particles.setMode('idle', '#e8c474', 35);
+      this.particles.setMode('idle', '#e6d8ff', 35);
       this.emitSnapshot(null);
     }
   }

@@ -18,7 +18,7 @@
 
 표지를 누르거나 왼쪽으로 밀면 책이 펼쳐집니다. 펼친 뒤에는 좌우 드래그·스와이프, 가로 스크롤, 방향키, 책 가장자리의 화살표로 넘길 수 있습니다. 넓은 화면은 두 페이지, 좁은 화면은 한 페이지를 보여줍니다. 모션 효과 버튼과 기기의 동작 줄이기 설정을 지원합니다.
 
-`assets/portfolio-book.js`가 입력과 링크를 처리합니다. `src/book-motion/portfolio-scene.ts`에는 스튜디오 프리셋 연결, 카메라 구도, 포트폴리오 본문에서 3D 질감을 만드는 코드가 있습니다. 표지나 내지 이미지를 적용할 때는 해당 표지나 페이지에 `data-book-art="./assets/이미지.webp"`를 지정합니다. 이 이미지는 3D 모션에 쓰이며, 정지 화면의 표지와 본문은 `index.html`과 `assets/portfolio-book.css`에서 편집합니다.
+`assets/portfolio-book.js`가 입력과 링크를 처리합니다. `src/book-motion/portfolio-scene.ts`에서 스튜디오 프리셋을 연결하고 카메라 구도를 맞춥니다. 앞표지와 표지 안쪽을 바꿀 때는 `index.html`의 `portfolio-book__closed-art`와 `portfolio-book__endpaper-art` 이미지 경로를 수정합니다. 닫힌 책과 3D 모션은 이 이미지들을 함께 사용합니다. 책장 글꼴과 배치는 `assets/portfolio-book.css`에서 편집합니다.
 
 모션 소스를 바꾸면 `npm ci`와 `npm run build`를 실행해 `assets/book-scene.js`를 다시 만들고 함께 커밋합니다. GitHub Pages는 생성된 번들을 그대로 제공합니다. WebGL을 쓸 수 없는 브라우저에서는 CSS 모션으로 책장을 넘기고, 모션을 끄면 즉시 전환합니다.
 

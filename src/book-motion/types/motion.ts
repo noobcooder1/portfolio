@@ -34,6 +34,7 @@ export interface BookOpenPreset {
     endPos: [number, number, number];
     startRot: [number, number, number];
     endRot: [number, number, number];
+    endDepthScale?: number;
     dropImpact?: boolean;
     impactAt?: number;
     impactShake?: number;

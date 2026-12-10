@@ -1,4 +1,5 @@
 import { BookSceneEngine } from './engine/BookSceneEngine';
+import { BOOK_RATIO_DIMENSIONS } from './config/bookAssets';
 import { BOOK_OPEN_PRESETS, PAGE_FLIP_PRESETS, PORTAL_DIVE_PRESETS } from './presets';
 import type { BookOpenPreset, EngineSnapshot } from './types/motion';
 
@@ -14,21 +15,64 @@ const divePresets: Record<string, number> = {
 type Side = 'left' | 'right' | 'single';
 type Finish = () => void;
 
-function readingPreset(aspect: number): BookOpenPreset {
-  // Preserve the upright lift and orbit. Reframe the last camera waypoint for reading.
-  const fit = Math.max(1, 1.1 / aspect);
+const pageSize = BOOK_RATIO_DIMENSIONS.portrait_3_4;
+type Vector = [number, number, number];
+
+function frameBook(viewport: DOMRect, bounds: DOMRect, width: number, centerX: number, surfaceY: number, depthScale = 1) {
+  if (!viewport.width || !viewport.height || !bounds.width || !bounds.height) {
+    throw new Error('Book bounds are unavailable');
+  }
+  const fov = 36;
+  const unitsPerPixel = Math.max(width / bounds.width, pageSize.height * depthScale / bounds.height);
+  const distance = viewport.height * unitsPerPixel / (2 * Math.tan(fov * Math.PI / 360));
+  const x = centerX - (bounds.left + bounds.width / 2 - viewport.left - viewport.width / 2) * unitsPerPixel;
+  const z = -(bounds.top + bounds.height / 2 - viewport.top - viewport.height / 2) * unitsPerPixel;
+
+  // Compensate for the studio rig's camera offsets and keep a slight overhead tilt.
+  return {
+    fov,
+    pos: [x, surfaceY + distance - .26, z + distance * .07 - .52] as Vector,
+    target: [x, surfaceY + .52, z] as Vector,
+  };
+}
+
+function readingPreset(viewport: DOMRect, cover: DOMRect, stage: DOMRect, isSingle: boolean): BookOpenPreset {
+  const coverBounds = cover.width ? cover : new DOMRect(
+    stage.left + stage.width * .25, stage.top, stage.width / 2, stage.height,
+  );
+  const closed = frameBook(viewport, coverBounds, pageSize.width + .065, .03, .27);
+  const openWidth = pageSize.width * (isSingle ? 1 : 2);
+  const openDepthScale = (stage.height / stage.width) / (pageSize.height / openWidth);
+  const open = frameBook(viewport, stage, openWidth, isSingle ? pageSize.width / 2 : 0, .20, openDepthScale);
+  const midDistance = Math.max(5.2, 3.2 * viewport.height / viewport.width);
   return {
     ...openPreset,
     duration: 2.55,
-    bookMotion: { ...openPreset.bookMotion, spineGlowPeak: 1.45 },
+    bookMotion: {
+      ...openPreset.bookMotion,
+      startPos: [0, 0, 0],
+      startRot: [0, 0, 0],
+      endRot: [0, 0, 0],
+      endDepthScale: openDepthScale,
+      spineGlowColor: '#bd91fc',
+      spineGlowPeak: 1.45,
+    },
     camera: {
       ...openPreset.camera,
-      startFov: aspect < 0.8 ? 53 : 45,
-      endPos: [0, 5.2 * fit, 4.1 * fit],
-      endFov: 33,
+      startPos: closed.pos,
+      startTarget: closed.target,
+      startFov: closed.fov,
+      midPos: [.40, midDistance * .72, midDistance * .52],
+      endPos: open.pos,
+      endTarget: open.target,
+      endFov: open.fov,
+      orbitSweepDeg: 12,
     },
     effects: {
       ...openPreset.effects,
+      rimLightColor: '#bd9ef7',
+      particleColor: '#e6d8ff',
+      magicRingColor: '#c7a2ed',
       bloomStrengthBase: .18,
       bloomStrengthPeak: .58,
       particleCount: 150,
@@ -36,94 +80,96 @@ function readingPreset(aspect: number): BookOpenPreset {
   };
 }
 
-function textureCanvas(background: string) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 540;
-  canvas.height = 720;
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('Canvas 2D is unavailable');
-  context.fillStyle = background;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  return { canvas, context };
-}
+function drawPageText(context: CanvasRenderingContext2D, element: Element, bounds: DOMRect) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const copy = node.textContent ?? '';
+    if (!copy.trim()) continue;
+    const style = getComputedStyle(node.parentElement ?? element);
+    context.fillStyle = style.color;
+    context.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+    context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+    const metrics = context.measureText('개M');
+    const paintLine = (start: number, end: number, box: DOMRect) => {
+      const opticalCenter = metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent;
+      const baseline = box.top + (box.height + (Number.isFinite(opticalCenter) ? opticalCenter : box.height * .6)) / 2;
+      context.fillText(copy.slice(start, end), box.left - bounds.left, baseline - bounds.top);
+    };
 
-function drawLines(context: CanvasRenderingContext2D, copy: string, x: number, y: number, width: number, height: number) {
-  for (const paragraph of copy.split('\n')) {
-    let line = '';
-    for (const word of paragraph.trim().split(/\s+/)) {
-      const next = line ? `${line} ${word}` : word;
-      if (line && context.measureText(next).width > width) {
-        context.fillText(line, x, y);
-        y += height;
-        line = word;
-      } else {
-        line = next;
+    let lineStart = 0;
+    let lineBox: DOMRect | undefined;
+    // Range boxes preserve the browser's actual line breaks and positions.
+    for (let offset = 0; offset < copy.length; offset += 1) {
+      range.setStart(node, offset);
+      range.setEnd(node, offset + 1);
+      const box = range.getBoundingClientRect();
+      if (!box.width) continue;
+      if (lineBox && Math.abs(box.top - lineBox.top) > 1) {
+        paintLine(lineStart, offset, lineBox);
+        lineBox = undefined;
+      }
+      if (!lineBox) {
+        lineStart = offset;
+        lineBox = box;
       }
     }
-    context.fillText(line, x, y);
-    y += height;
+    if (lineBox) paintLine(lineStart, copy.length, lineBox);
   }
-  return y;
 }
 
-function coverTexture() {
-  const { canvas, context } = textureCanvas('#382744');
-  const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
-  gradient.addColorStop(0, '#5b406b');
-  gradient.addColorStop(1, '#291b37');
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = '#d6b486';
-  context.lineWidth = 2;
-  context.strokeRect(30, 32, 480, 656);
-  context.strokeStyle = '#d6b48670';
-  context.strokeRect(40, 42, 460, 636);
-  context.textAlign = 'center';
-  context.fillStyle = '#eacb9d';
-  context.font = '650 23px system-ui, sans-serif';
-  context.fillText('noobcooder1', 270, 274);
-  context.fillStyle = '#fff3dc';
-  context.font = '750 77px system-ui, sans-serif';
-  context.fillText('개발 노트', 270, 373);
-  context.fillStyle = '#eacb9d';
-  context.font = '500 21px system-ui, sans-serif';
-  context.fillText('웹 개발 포트폴리오', 270, 437);
-  return canvas.toDataURL();
-}
-
-async function pageTexture(page: HTMLElement, cover: string) {
+function pageTexture(page: HTMLElement) {
   if (page.dataset.bookArt) return page.dataset.bookArt;
-  if (page.classList.contains('portfolio-book__cover')) return cover;
-
-  const { canvas, context } = textureCanvas('#fbf1df');
-  const value = (selector: string) => page.querySelector(selector)?.textContent?.trim() ?? '';
   const image = page.querySelector('img');
-  const copyWidth = image ? 272 : 440;
-  const bodyStart = image ? 298 : 266;
-  context.strokeStyle = '#baa68a';
-  context.strokeRect(24, 25, 492, 670);
-  context.fillStyle = '#765980';
-  context.font = '700 19px system-ui, sans-serif';
-  context.fillText(value('.portfolio-book__label'), 52, bodyStart - 39);
-  context.fillStyle = '#34243e';
-  context.font = `750 ${image ? 52 : 38}px system-ui, sans-serif`;
-  const headline = page.querySelector('h2');
-  const title = headline ? [...headline.childNodes].map(node => node.nodeName === 'BR' ? '\n' : node.textContent).join('') : '';
-  const bodyTop = drawLines(context, title, 52, bodyStart + 20, copyWidth, 47);
-  context.font = '500 21px system-ui, sans-serif';
-  drawLines(context, value('.portfolio-book__description'), 52, bodyTop + 24, copyWidth, 34);
+  if (page.classList.contains('portfolio-book__cover')) return image?.src;
 
-  if (image) {
-    try {
-      await image.decode();
-      const imageWidth = 130;
-      const imageHeight = imageWidth * image.naturalHeight / image.naturalWidth;
-      context.drawImage(image, 351, (canvas.height - imageHeight) / 2, imageWidth, imageHeight);
-    } catch {
-      // The project title and description still form a complete texture.
-    }
+  const bounds = page.getBoundingClientRect();
+  const scale = Math.min(2, 1024 / bounds.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(bounds.width * scale);
+  canvas.height = Math.ceil(bounds.height * scale);
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D is unavailable');
+  context.scale(scale, scale);
+  context.fillStyle = getComputedStyle(page).backgroundColor;
+  context.fillRect(0, 0, bounds.width, bounds.height);
+  for (const element of page.querySelectorAll('.portfolio-book__label, h2, .portfolio-book__description, .portfolio-book__action')) {
+    drawPageText(context, element, bounds);
   }
-  return canvas.toDataURL();
+  if (image?.naturalWidth) {
+    const imageBox = image.getBoundingClientRect();
+    context.drawImage(image, imageBox.left - bounds.left, imageBox.top - bounds.top, imageBox.width, imageBox.height);
+  }
+  return canvas.toDataURL('image/webp', .9);
+}
+
+function withReadingLayout<T>(cover: HTMLElement, pages: HTMLElement[], measure: () => T) {
+  const book = cover.closest('[data-book]')!;
+  const closed = book.hasAttribute('data-book-closed');
+  const coverPosition = cover.style.position;
+  const saved = pages.map(page => ({ hidden: page.hidden, side: page.dataset.bookSide }));
+
+  // Temporarily expose the reading layout before any paint.
+  try {
+    book.removeAttribute('data-book-closed');
+    cover.style.position = 'absolute';
+    return measure();
+  } finally {
+    for (const [index, page] of pages.entries()) {
+      page.hidden = saved[index].hidden;
+      if (saved[index].side) page.dataset.bookSide = saved[index].side;
+      else delete page.dataset.bookSide;
+    }
+    cover.style.position = coverPosition;
+    book.toggleAttribute('data-book-closed', closed);
+  }
+}
+
+function exposeSpread(pages: HTMLElement[], start: number, count: number) {
+  for (const [index, page] of pages.entries()) {
+    page.hidden = index < start || index >= start + count;
+    if (!page.hidden) page.dataset.bookSide = count === 1 ? 'single' : index === start ? 'left' : 'right';
+  }
 }
 
 export async function createPortfolioScene(
@@ -133,8 +179,20 @@ export async function createPortfolioScene(
   pages: HTMLElement[],
   isSingle: boolean,
 ) {
-  const front = cover.dataset.bookArt || coverTexture();
-  const textures = await Promise.all(pages.map(page => pageTexture(page, front)));
+  const stage = pages[0].parentElement!;
+  const front = cover.dataset.bookArt || cover.querySelector('img')?.src;
+  const binding = pages[0].querySelector('img')?.src;
+  const images = stage.querySelectorAll<HTMLImageElement>('.portfolio-book__preview');
+  await Promise.all([...images].map(image => image.decode().catch(() => undefined)));
+  const pageCount = isSingle ? 1 : 2;
+  const textures = withReadingLayout(cover, pages, () => {
+    const result: (string | undefined)[] = [];
+    for (let start = 0; start < pages.length; start += pageCount) {
+      exposeSpread(pages, start, pageCount);
+      result.push(...pages.slice(start, start + pageCount).map(pageTexture));
+    }
+    return result;
+  });
   const pageUrls = isSingle
     ? textures.flatMap((texture, index) => [textures[Math.max(0, index - 1)], texture])
     : textures;
@@ -148,7 +206,8 @@ export async function createPortfolioScene(
     paperFinish: 'matte_editorial',
     coverFinish: 'modern_hardcover',
     coverFrontUrl: front,
-    coverBackUrl: front,
+    coverBackUrl: binding,
+    spineUrl: binding,
     pageUrls,
     pagesDetail: [],
   }, {
@@ -181,7 +240,14 @@ export async function createPortfolioScene(
     throw error;
   }
 
-  const currentOpen = () => readingPreset(mount.clientWidth / Math.max(1, mount.clientHeight));
+  const currentOpen = (spread?: number) => {
+    const coverBounds = cover.querySelector('img')?.getBoundingClientRect() ?? cover.getBoundingClientRect();
+    const readingBounds = spread === undefined ? stage.getBoundingClientRect() : withReadingLayout(cover, pages, () => {
+      exposeSpread(pages, spread * pageCount, pageCount);
+      return stage.getBoundingClientRect();
+    });
+    return readingPreset(mount.getBoundingClientRect(), coverBounds, readingBounds, isSingle);
+  };
   const spreadNumber = (page: number) => isSingle ? page : page / 2;
   const start = (state: EngineSnapshot['lifecycle'], finish: Finish, play: () => void) => {
     if (!available) throw new Error('Book renderer is unavailable');
@@ -192,7 +258,8 @@ export async function createPortfolioScene(
 
   return {
     open(finish: Finish) {
-      start('open', finish, () => engine.playBookOpen(currentOpen(), isSingle ? 1 : 0));
+      const firstSpread = isSingle ? 1 : 0;
+      start('open', finish, () => engine.playBookOpen(currentOpen(firstSpread), firstSpread));
     },
     flip(from: number, to: number, index: number, finish: Finish) {
       const direction = to > from ? 1 : -1;

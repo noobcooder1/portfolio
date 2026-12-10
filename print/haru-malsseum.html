@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>하루말씀 | 개발 포트폴리오</title>
+  <title>하루말씀 | jinkyu 개발 포트폴리오</title>
   <style>
     @page { size: A4; margin: 0; }
     :root { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; color: #24192f; background: #e9e3ef; font-size: 11.2pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -54,16 +54,22 @@
     .stat p + p { margin-top: 1.2mm; }
     .stat strong { font-size: 16pt; }
     .credit { margin-top: 2.2mm; font-size: 9.5pt; color: #5b4b68; }
-    .web-captures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin-bottom: 8mm; }
-    .web-captures img { height: 52mm; object-fit: contain; border: .3mm solid #d8cce3; border-radius: 3mm; background: #fbf9fd; }
-    .web-motions { margin-bottom: 4mm; }
-    .web-motions > div { display: grid; grid-template-columns: 31mm 1fr; gap: 4mm; padding: 2.7mm 0; border-top: .24mm solid #e0d7e8; }
+    .book-feature { display: grid; grid-template-columns: 51mm 1fr; align-items: center; gap: 8mm; margin-bottom: 7mm; padding: 6mm 8mm; border-radius: 4mm; color: #f5ecfb; background: radial-gradient(ellipse at 22% 30%, #43304e, #1d1527 68%); }
+    .book-feature img { aspect-ratio: 3 / 4; border: .3mm solid #9c86a7; border-radius: 2mm; box-shadow: 1mm 1.4mm 0 #7b6e72, 2mm 3mm 5mm #120b19; }
+    .book-feature figcaption { color: #d6c9df; }
+    .book-feature h3 { margin-bottom: 2.5mm; font-size: 19pt; }
+    .book-feature p { color: #e3d5ed; }
+    .book-feature a { display: inline-block; margin-top: 3mm; color: #f0d7ff; font-weight: 750; }
+    .project-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin-bottom: 6mm; }
+    .project-pair article { padding: 4.5mm 5mm; border: .25mm solid #ded1e8; border-radius: 2.5mm; background: #faf6fd; }
+    .project-pair a { display: inline-block; margin-top: 2mm; font-size: 10pt; font-weight: 750; }
+    .motion-note { color: #51445d; font-size: 10pt; }
     .web-foot-links { display: flex; gap: 5mm; }
   </style>
 </head>
 <body>
   <section class="sheet" aria-labelledby="cover-title">
-    <header class="mast"><span>개발 포트폴리오</span><span>컴퓨터소프트웨어 전공</span></header>
+    <header class="mast"><span>jinkyu · 개발 포트폴리오</span><span>컴퓨터소프트웨어 전공</span></header>
     <div class="cover">
       <div>
         <p class="kicker">프로젝트 소개</p>
@@ -148,29 +154,37 @@
     <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/#editions">웹 프로젝트 상세 보기</a><span>3 / 4</span></footer>
   </section>
   <section class="sheet" aria-labelledby="web-title">
-    <header class="mast"><span>개발 포트폴리오</span><span>웹 탐색과 모션</span></header>
+    <header class="mast"><span>jinkyu · 개발 포트폴리오</span><span>웹 탐색과 모션</span></header>
     <div class="chapter">
-      <p class="kicker">홈 → 프로젝트 목록 → 하루말씀 상세</p>
-      <h2 id="web-title">포트폴리오 탐색과 상호작용</h2>
-      <p>개발자 소개에서 시작해 프로젝트 목록을 거쳐 하루말씀의 구현 사례와 검증 기록을 볼 수 있습니다. 포트폴리오 웹은 GitHub Pages에 공개했습니다.</p>
+      <p class="kicker">포트폴리오 둘러보기</p>
+      <h2 id="web-title">개발 노트를 펼쳐 프로젝트 보기</h2>
+      <p>포트폴리오 홈의 개발 노트를 펼치면 소개와 개발 방식, 하루말씀과 규플의 프로젝트 페이지가 이어집니다.</p>
     </div>
-    <div class="web-captures">
+    <div class="book-feature">
       <figure>
-        <img src="./portfolio-book-open.png" alt="홈에서 개발 노트의 표지를 열어 하루말씀을 소개하는 첫 장을 펼친 모습">
-        <figcaption>홈 · 개발 노트를 펼친 상태</figcaption>
+        <img src="../assets/book-obsidian-front.webp" alt="보랏빛이 새는 검은 흑요석 표면에 개발 노트와 jinkyu가 새겨진 표지">
+        <figcaption>별이 갇힌 흑요석 장정</figcaption>
       </figure>
-      <figure>
-        <img src="./portfolio-card-back.png" alt="하루말씀 프로젝트 카드를 뒤집어 브라우저, 서버, SQLite 순서의 일기 저장 흐름을 표시한 모습">
-        <figcaption>프로젝트 목록 · 카드 뒷면</figcaption>
-      </figure>
+      <div>
+        <h3>표지를 열고 책장을 넘겨 보세요</h3>
+        <p>흑요석 표지를 누르면 책이 3D 모션으로 펼쳐집니다. 좌우로 밀거나 방향키로 책장을 넘긴 뒤 원하는 페이지를 누르면 소개나 프로젝트 상세 화면으로 이동합니다.</p>
+        <a href="https://noobcooder1.github.io/portfolio/">개발 노트 열기</a>
+      </div>
     </div>
-    <h3>화면별 모션</h3>
-    <dl class="web-motions">
-      <div><dt>홈</dt><dd>소개 제목은 한 줄씩 올라오고, 개발 방식은 스크롤할 때 순서대로 나타납니다. 개발 노트는 책등을 축으로 3D 회전합니다.</dd></div>
-      <div><dt>프로젝트 목록</dt><dd>포인터를 따라 카드 위의 빛이 움직입니다. 카드를 뒤집으면 기술 구조가 나오고, 상세 보기 링크를 누르면 카드가 상세 화면으로 이어집니다.</dd></div>
-      <div><dt>프로젝트 상세</dt><dd>일기 저장 과정에 들어오면 브라우저, 서버, SQLite를 잇는 선이 순서대로 그려집니다.</dd></div>
-    </dl>
-    <p>책과 카드는 마우스, 터치, 키보드로 조작할 수 있습니다. 사이트 상단에서 모션을 끌 수 있으며, 카드 확대 전환은 View Transition을 지원하는 브라우저에서 재생됩니다.</p>
+    <h3>수록 프로젝트</h3>
+    <div class="project-pair">
+      <article>
+        <h3>하루말씀</h3>
+        <p>성경을 세 언어로 읽고, 선택한 구절을 일기에 연결하는 웹 앱입니다.</p>
+        <a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/">하루말씀 사례 보기</a>
+      </article>
+      <article>
+        <h3>규플</h3>
+        <p>내 폴더의 음악과 영상을 모바일과 PC 브라우저에서 재생하는 웹 플레이어입니다.</p>
+        <a href="https://noobcooder1.github.io/portfolio/projects/gyuple/">규플 사례 보기</a>
+      </article>
+    </div>
+    <p class="motion-note">홈의 ‘모션 효과’ 버튼으로 책이 펼쳐지고 책장이 넘어가는 효과를 끌 수 있습니다.</p>
     <footer class="foot">
       <div class="web-foot-links"><a href="https://noobcooder1.github.io/portfolio/">포트폴리오 홈</a><a href="https://noobcooder1.github.io/portfolio/projects/">프로젝트 목록</a></div>
       <span>4 / 4</span>
