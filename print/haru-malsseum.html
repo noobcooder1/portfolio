@@ -3,190 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>하루말씀 | jinkyu 개발 포트폴리오</title>
+  <meta name="author" content="김진규">
+  <title>김진규의 개발 포트폴리오</title>
   <style>
     @page { size: A4; margin: 0; }
-    :root { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; color: #24192f; background: #e9e3ef; font-size: 11.2pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    :root {
+      font: 11pt/1.55 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      color: #231b2b;
+      background: #e5dfea;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      --paper: #fcf9f4;
+      --muted: #5d5263;
+      --ink: #241930;
+      --accent: #684294;
+      --line: #dbd1e0;
+      --wash: #f1eaf7;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; }
-    a { color: #562891; text-underline-offset: .18em; }
-    p, h1, h2, h3, figure, dl, dd { margin: 0; }
-    p, dd { line-height: 1.62; word-break: keep-all; }
-    strong { color: #321d48; }
-    .sheet { display: flex; flex-direction: column; width: 210mm; min-height: 296mm; padding: 16mm 17mm 13mm; margin: 10mm auto; break-after: page; background: #fff; }
+    body, p, h1, h2, h3, figure, dl, dd, ol { margin: 0; }
+    p, dd, li { word-break: keep-all; }
+    a { color: var(--accent); font-weight: 750; text-underline-offset: .18em; }
+    img { display: block; width: 100%; }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      width: 210mm;
+      min-height: 296mm;
+      margin: 8mm auto;
+      padding: 14mm 17mm 13mm;
+      background: var(--paper);
+      break-after: page;
+    }
     .sheet:last-child { break-after: auto; }
     @media print { .sheet { margin: 0; } }
-    .mast, .foot { display: flex; align-items: center; justify-content: space-between; gap: 4mm; }
-    .mast { padding-bottom: 3mm; border-bottom: .3mm solid #d8cce4; font-size: 10pt; font-weight: 750; }
-    .mast span:last-child, .foot { color: #5b4b68; }
-    .foot { margin-top: auto; padding-top: 4mm; border-top: .3mm solid #d8cce4; font-size: 9pt; }
-    .foot a { font-weight: 700; }
-    .cover { display: grid; grid-template-columns: 1.05fr .95fr; gap: 8mm; align-items: center; margin: 9mm 0; padding: 9mm; border-radius: 4mm; background: #ede3f8; }
-    .kicker { color: #6232a0; font-size: 10pt; font-weight: 800; }
-    h1 { font-size: 47pt; line-height: 1; letter-spacing: -.045em; margin: 3mm 0 4mm; }
-    h2 { font-size: 27pt; line-height: 1.16; letter-spacing: -.015em; margin: 2.5mm 0 4mm; }
-    h3 { font-size: 14pt; line-height: 1.25; letter-spacing: -.028em; margin-bottom: 1.7mm; }
-    .subtitle { font-size: 15pt; line-height: 1.4; font-weight: 700; letter-spacing: -.03em; }
-    .tags { margin-top: 5mm; color: #592b90; font-size: 10pt; font-weight: 750; }
-    img { display: block; width: 100%; }
-    .phone { width: 39mm; margin: 0 auto; border: 1mm solid #30203e; border-radius: 3.5mm; }
-    figcaption { margin-top: 2.3mm; color: #51445d; font-size: 9.1pt; line-height: 1.35; text-align: center; }
+    .mast, .foot { display: flex; align-items: baseline; justify-content: space-between; gap: 5mm; }
+    .mast { padding-bottom: 3.4mm; border-bottom: .3mm solid var(--line); font-size: 9.6pt; font-weight: 760; }
+    .mast span:last-child, .foot { color: var(--muted); }
+    .foot { margin-top: auto; padding-top: 3.8mm; border-top: .3mm solid var(--line); font-size: 9.25pt; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 4mm 6mm; }
+    .kicker { margin-bottom: 1.6mm; color: var(--accent); font-size: 10pt; font-weight: 800; letter-spacing: .024em; }
+    h1, h2, h3 { color: var(--ink); line-height: 1.13; letter-spacing: -.035em; }
+    h1 { font-size: 33pt; }
+    h2 { font-size: 28pt; }
+    h3 { font-size: 14pt; }
+    .chapter { margin: 10mm 0 6.5mm; }
+    .chapter p:last-child:not(.kicker) { margin-top: 3.4mm; color: var(--muted); }
     .block { margin: 0 0 6mm; }
-    .role > div, .verification > div { display: grid; grid-template-columns: 28mm 1fr; gap: 4mm; padding: 3mm 0; border-top: .24mm solid #e0d7e8; }
-    dt { color: #301d43; font-weight: 800; }
-    .chapter { margin: 10mm 0 6mm; }
-    .chapter p:not(.kicker) { color: #4f4559; }
-    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.1mm; padding: 0; margin: 0 0 7mm; list-style: none; }
-    .flow li { padding: 4mm; background: #f1eaf8; border-radius: 2.5mm; }
-    .flow span { display: block; margin-top: 1mm; color: #51445d; font-size: 10.3pt; line-height: 1.45; word-break: keep-all; }
-    code { color: #542f78; font-size: .9em; }
-    .result-image { width: 105mm; margin: 1mm auto 7mm; }
-    .result-image img { border: .55mm solid #d8cce3; border-radius: 3mm; }
-    .mapping { display: grid; grid-template-columns: 1fr 10mm 1fr; align-items: center; gap: 3mm; padding: 5.5mm 6mm; margin-bottom: 6.5mm; background: #ede3f8; border-radius: 3mm; }
-    .mapping div { min-width: 0; }
-    .mapping span { color: #673a99; font-size: 10pt; font-weight: 750; }
-    .mapping strong { display: block; margin-top: 1.1mm; font-size: 15pt; }
-    .mapping > span { font-size: 17pt; }
-    .reasoning { margin-bottom: 7mm; }
-    .reasoning li { margin-bottom: 2.1mm; line-height: 1.55; }
-    .reasoning ul { margin: 1mm 0 0; padding-left: 5mm; }
-    .stat { margin: 1mm 0 7mm; padding: 4.5mm 5.5mm; border-left: 1mm solid #8150b8; background: #f5f0fa; }
-    .stat p + p { margin-top: 1.2mm; }
-    .stat strong { font-size: 16pt; }
-    .credit { margin-top: 2.2mm; font-size: 9.5pt; color: #5b4b68; }
-    .book-feature { display: grid; grid-template-columns: 51mm 1fr; align-items: center; gap: 8mm; margin-bottom: 7mm; padding: 6mm 8mm; border-radius: 4mm; color: #f5ecfb; background: radial-gradient(ellipse at 22% 30%, #43304e, #1d1527 68%); }
-    .book-feature img { aspect-ratio: 3 / 4; border: .3mm solid #9c86a7; border-radius: 2mm; box-shadow: 1mm 1.4mm 0 #7b6e72, 2mm 3mm 5mm #120b19; }
-    .book-feature figcaption { color: #d6c9df; }
-    .book-feature h3 { margin-bottom: 2.5mm; font-size: 19pt; }
-    .book-feature p { color: #e3d5ed; }
-    .book-feature a { display: inline-block; margin-top: 3mm; color: #f0d7ff; font-weight: 750; }
-    .project-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin-bottom: 6mm; }
-    .project-pair article { padding: 4.5mm 5mm; border: .25mm solid #ded1e8; border-radius: 2.5mm; background: #faf6fd; }
-    .project-pair a { display: inline-block; margin-top: 2mm; font-size: 10pt; font-weight: 750; }
-    .motion-note { color: #51445d; font-size: 10pt; }
-    .web-foot-links { display: flex; gap: 5mm; }
+    .block > p, .block > h3 + dl { margin-top: 2mm; }
+    .tags { margin-top: 4mm; color: var(--accent); font-size: 9.7pt; font-weight: 750; }
+    .note { margin-top: 2mm; color: var(--muted); font-size: 9.3pt; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 57mm;
+      gap: 9mm;
+      align-items: center;
+      min-height: 116mm;
+      margin: 11mm 0 8mm;
+      padding: 8mm 9mm;
+      border-radius: 4mm;
+      background: radial-gradient(ellipse at 100% 12%, #493856 0%, #281d34 53%, #1d1427 100%);
+      color: #f8f1ec;
+    }
+    .hero h1 { color: inherit; }
+    .hero p { max-width: 78mm; margin-top: 5mm; color: #e5d8e9; font-size: 11.6pt; }
+    .hero img { border: .3mm solid #8c7797; border-radius: 2mm; box-shadow: .9mm 1.4mm 0 #7b6e72, 2mm 2mm 7mm #170f20; }
+    figcaption { margin-top: 2mm; color: var(--muted); font-size: 9.2pt; line-height: 1.35; text-align: center; }
+    .hero figcaption { color: #dbccdf; }
+    .contents { margin-bottom: 6mm; }
+    .contents h2 { margin-bottom: 3mm; font-size: 16pt; }
+    .contents ol { padding: 0; list-style: none; }
+    .contents li { display: grid; grid-template-columns: 43mm 1fr 11mm; gap: 3mm; align-items: baseline; padding: 3.5mm 0; border-top: .25mm solid var(--line); }
+    .contents span { color: var(--muted); font-size: 10pt; }
+    .contents span:last-child { text-align: right; font-weight: 750; }
+    .method-list { margin-bottom: 9mm; }
+    .method-list > div { display: grid; grid-template-columns: 51mm 1fr; gap: 5mm; padding: 5mm 0; border-top: .25mm solid var(--line); }
+    dt { color: var(--ink); font-weight: 800; }
+    .navigation {
+      padding: 7mm;
+      border: .25mm solid var(--line);
+      border-radius: 3mm;
+      background: var(--wash);
+    }
+    .navigation > p { margin-top: 2.5mm; }
+    code { color: #533476; font-size: .9em; }
+    .project-hero { display: grid; grid-template-columns: minmax(0, 1fr) 45mm; gap: 8mm; align-items: center; margin: 9mm 0 7mm; padding: 7mm; border-radius: 4mm; background: var(--wash); }
+    .project-hero h2 { font-size: 32pt; }
+    .project-hero .subtitle { margin-top: 3mm; font-size: 13pt; font-weight: 740; }
+    .project-hero .summary { margin-top: 3mm; color: var(--muted); }
+    .phone { width: 34mm; margin-inline: auto; border: .55mm solid #483b51; border-radius: 3.3mm; }
+    .role > div { display: grid; grid-template-columns: 35mm 1fr; gap: 3mm; padding: 3.2mm 0; border-top: .25mm solid var(--line); }
+    .project-gyuple { grid-template-columns: 1fr 64mm; gap: 6mm; }
+    .capture-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .capture-pair .phone { width: 100%; }
   </style>
 </head>
 <body>
-  <section class="sheet" aria-labelledby="cover-title">
-    <header class="mast"><span>jinkyu · 개발 포트폴리오</span><span>컴퓨터소프트웨어 전공</span></header>
-    <div class="cover">
+  <section class="sheet" aria-labelledby="portfolio-title">
+    <header class="mast"><span>김진규 · 개발 포트폴리오</span><span>컴퓨터소프트웨어 전공</span></header>
+    <div class="hero">
       <div>
-        <p class="kicker">프로젝트 소개</p>
-        <h1 id="cover-title">하루말씀</h1>
+        <h1 id="portfolio-title">김진규의<br>개발 포트폴리오</h1>
+        <p>일상에서 발견한 불편을 웹 기능으로 만들고, 화면의 조작이 서버 요청과 데이터 저장으로 어떻게 이어지는지 확인하며 개발을 공부합니다.</p>
+      </div>
+      <figure>
+        <img src="../assets/book-obsidian-front.webp" alt="포트폴리오 홈페이지의 흑요석 개발 노트 표지">
+        <figcaption>웹 포트폴리오의 개발 노트 표지</figcaption>
+      </figure>
+    </div>
+    <nav class="contents" aria-label="문서 목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#approach">개발 방식</a><span>문제를 발견하고 확인하는 과정</span><span>02</span></li>
+        <li><a href="#haru">하루말씀</a><span>성경 읽기와 기록을 연결하는 웹 앱</span><span>03</span></li>
+        <li><a href="#gyuple">규플</a><span>개인용 음악·영상 웹 플레이어</span><span>04</span></li>
+      </ol>
+    </nav>
+    <footer class="foot">
+      <div class="foot-links"><a href="https://noobcooder1.github.io/portfolio/">웹 포트폴리오</a><a href="https://github.com/noobcooder1">GitHub</a></div>
+      <span>1 / 4</span>
+    </footer>
+  </section>
+
+  <section class="sheet" id="approach" aria-labelledby="approach-title">
+    <header class="mast"><span>김진규 · 개발 포트폴리오</span><span>개발 방식</span></header>
+    <div class="chapter">
+      <h2 id="approach-title">쓰면서 발견하고,<br>만들면서 배웁니다</h2>
+      <p>웹 개발을 공부하며 직접 사용한 화면과 기능에서 개선할 점을 찾습니다. 바꿀 기능의 범위를 정하고, 수정한 뒤에는 같은 조건에서 다시 사용해 확인합니다.</p>
+    </div>
+    <dl class="method-list">
+      <div><dt>사용하며 문제를 발견합니다</dt><dd>어떤 상황에서 불편했는지 적고, 필요한 기능과 우선순위를 정합니다. 읽은 구절을 기록에 남기는 흐름과 원하는 곡만 대기열에 추가하는 흐름이 프로젝트의 출발점이었습니다.</dd></div>
+      <div><dt>AI와 협업해 구현을 따라갑니다</dt><dd>AI의 도움으로 기능을 구현합니다. 코드에서 화면의 조작이 어떤 서버 요청을 보내고, 어떤 값이 저장되는지 확인합니다.</dd></div>
+      <div><dt>재현 조건과 결과를 기록합니다</dt><dd>문제가 생긴 조건과 기대 동작을 적습니다. 수정한 기능을 다시 조작해 화면이나 서버 응답으로 결과를 확인하고 프로젝트에 남깁니다.</dd></div>
+    </dl>
+    <section class="navigation" aria-labelledby="web-title">
+      <h3 id="web-title">웹에서 개발 노트 펼치기</h3>
+      <p>홈의 표지를 누르면 책이 3D 모션으로 열립니다. 좌우로 밀거나 방향키로 넘긴 뒤 원하는 페이지를 누르면 소개나 프로젝트 상세 화면이 열립니다.</p>
+      <p>홈의 ‘모션 효과’ 버튼으로 책을 펼치고 넘기는 효과를 끌 수 있습니다.</p>
+      <p><a href="https://noobcooder1.github.io/portfolio/">개발 노트 열기</a></p>
+    </section>
+    <footer class="foot">
+      <div class="foot-links"><a href="https://noobcooder1.github.io/portfolio/about/">소개와 개발 방식 보기</a></div>
+      <span>2 / 4</span>
+    </footer>
+  </section>
+
+  <section class="sheet" id="haru" aria-labelledby="haru-title">
+    <header class="mast"><span>김진규 · 개발 포트폴리오</span><span>프로젝트 01</span></header>
+    <div class="project-hero">
+      <div>
+        <p class="kicker">성경 읽기와 기록</p>
+        <h2 id="haru-title">하루말씀</h2>
         <p class="subtitle">읽은 구절을 기록으로 남기는 성경 웹 앱</p>
+        <p class="summary">읽은 위치와 그때의 생각을 한곳에 남길 수 있도록 성경 읽기, 구절 선택, 일기 저장을 연결했습니다.</p>
         <p class="tags">JavaScript · Node.js · SQLite</p>
       </div>
       <figure>
-        <img class="phone" src="../assets/haru-reader.webp" alt="영어 시편 23편 1절을 선택한 모바일 성경 화면">
+        <img class="phone" src="../assets/haru-reader.webp" alt="영어 성경의 시편 구절을 선택한 하루말씀 모바일 화면">
         <figcaption>모바일 성경 읽기 화면</figcaption>
       </figure>
     </div>
-    <div class="block">
-      <h3>시작한 이유</h3>
-      <p>읽은 위치와 그때의 생각을 한곳에 남기고 싶었습니다. 성경을 읽다가 구절을 고르고, 선택한 구절을 일기에 연결한 뒤 나중에 다시 보는 흐름을 만들었습니다.</p>
-    </div>
-    <div class="block">
-      <h3>구현 범위</h3>
+    <section class="block" aria-labelledby="haru-scope">
+      <h3 id="haru-scope">구현 범위</h3>
       <p>한국어·영어·일본어 성경 읽기와 검색, 영어·일본어 학습 도움말, 찬송가, 계정별 성경일기를 로컬 앱으로 구현했습니다.</p>
-    </div>
-    <dl class="role">
-      <div><dt>본인 기여</dt><dd>지원 언어와 기능 범위를 정하고, 가사·악보·음원 중 실제 제공 가능한 자료를 기준으로 찬송가를 선별하도록 요구했습니다. 읽기와 학습 화면에서 발견한 문제와 개선 요구를 기록했습니다.</dd></div>
-      <div><dt>AI 협업</dt><dd>자료 조사와 변환, 로컬 앱 코드 작성과 동작 검증에 AI를 활용했습니다.</dd></div>
-    </dl>
-    <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/">웹 프로젝트 상세 보기</a><span>1 / 4</span></footer>
-  </section>
-  <section class="sheet" aria-labelledby="diary-title">
-    <header class="mast"><span>하루말씀</span><span>구현과 검증</span></header>
-    <div class="chapter">
-      <p class="kicker">브라우저 · 서버 · 데이터베이스</p>
-      <h2 id="diary-title">선택한 구절과 일기를 함께 저장</h2>
-      <p>같은 장절 번호라도 판본에 따라 본문이 달라집니다. 나중에 당시 내용 그대로 볼 수 있도록 일기에 판본과 구절 위치, 서버에서 찾은 본문을 함께 저장합니다.</p>
-    </div>
-    <ol class="flow" aria-label="일기 저장 과정">
-      <li><strong>브라우저</strong><span>텍스트와 선택한 구절을 <code>POST /api/diary</code>로 전송</span></li>
-      <li><strong>Node.js 서버</strong><span>로그인 확인 후 성경 데이터에서 원문을 조회</span></li>
-      <li><strong>SQLite</strong><span>일기와 구절 정보, 계정 식별자를 저장</span></li>
-    </ol>
-    <figure class="result-image">
-      <img src="../assets/haru-diary.webp" alt="저장된 샘플 일기에 영어 시편 23편 1절이 표시된 화면">
-      <figcaption>새로고침 후 다시 연 기록 · 샘플 데이터</figcaption>
-    </figure>
-    <div>
-      <h3>별도 SQLite에서 확인한 결과</h3>
-      <dl class="verification">
-        <div><dt>저장 <code>201</code></dt><dd>390px 모바일 화면에서 구절과 일기를 저장했습니다.</dd></div>
-        <div><dt>작성자 <code>200</code></dt><dd>새로고침 뒤 일기 내용과 선택한 판본의 원문을 다시 확인했습니다.</dd></div>
-        <div><dt>다른 계정 <code>404</code></dt><dd>같은 기록은 조회할 수 없었고, 다른 계정의 기록 목록에도 나타나지 않았습니다.</dd></div>
+    </section>
+    <section class="block" aria-labelledby="haru-storage">
+      <h3 id="haru-storage">선택한 구절을 일기에 저장</h3>
+      <p>Node.js 서버가 로그인 상태를 확인하고 선택한 판본의 성경 원문을 조회합니다. 구절 위치와 본문, 일기를 SQLite에 함께 저장해 나중에도 읽었던 구절을 다시 볼 수 있습니다.</p>
+    </section>
+    <section class="block" aria-labelledby="haru-check">
+      <h3 id="haru-check">로컬에서 확인한 동작</h3>
+      <dl class="role">
+        <div><dt>저장과 조회</dt><dd>390px 화면에서 기록을 저장하고(<code>201</code>), 새로고침 후 작성자 계정에서 일기와 원문을 다시 열었습니다(<code>200</code>).</dd></div>
+        <div><dt>계정별 접근</dt><dd>다른 계정에서 같은 기록을 조회하면 <code>404</code>가 반환되고 기록 목록에도 나타나지 않았습니다.</dd></div>
       </dl>
-    </div>
-    <footer class="foot"><span>시편 23편 1절 · World English Bible Protestant Edition</span><span>2 / 4</span></footer>
+    </section>
+    <footer class="foot">
+      <div class="foot-links"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/">하루말씀 웹 사례 보기</a><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/#editions">판본 대응 사례 보기</a></div>
+      <span>3 / 4</span>
+    </footer>
   </section>
-  <section class="sheet" aria-labelledby="editions-title">
-    <header class="mast"><span>하루말씀</span><span>데이터 설계</span></header>
-    <div class="chapter">
-      <p class="kicker">영어·일본어 성경의 해석 보기</p>
-      <h2 id="editions-title">판본이 달라지면 장절도 달라진다</h2>
-      <p>영어·일본어 본문 아래에 개역한글판의 대응 구절을 표시합니다. 판본에 따라 같은 내용이 다른 장에 있거나 여러 절이 한 절로 합쳐집니다. 시편에는 번호 없는 표제도 있습니다.</p>
-    </div>
-    <div class="mapping" aria-label="로마서 장절 대응 예시">
-      <div><span>영어 WEBP</span><strong>로마서 14장 24~26절</strong></div>
-      <span aria-hidden="true">→</span>
-      <div><span>한국어 개역한글</span><strong>로마서 16장 25~27절</strong></div>
-    </div>
-    <div class="reasoning">
-      <h3>대응 방식</h3>
-      <ul>
-        <li>원문 항목마다 고유한 행 식별자를 사용해 절 번호와 표시 항목을 구분했습니다.</li>
-        <li>병합·분할되거나 장이 달라지는 경우에는 확인한 전체 대응 범위를 보여줍니다.</li>
-        <li>표제나 일부 장절 경계처럼 대응이 불확실한 항목은 안내하고 한국어 본문을 직접 확인할 수 있게 했습니다.</li>
-      </ul>
-    </div>
-    <div class="stat">
-      <p><strong>62,137개 원문 행</strong></p>
-      <p>프로젝트 검증 기록에서 영어·일본어 대응에 쓰인 행 식별자와 표시 본문을 검사했습니다. 표제, 빈 본문, 일부 장절 경계는 별도로 확인했습니다.</p>
-    </div>
-    <div class="block">
-      <h3>확인한 범위와 다음 과제</h3>
-      <p>390px 모바일과 1,366px PC에서 읽기·학습·저장 흐름을 로컬에서 확인했습니다. 다음 단계는 공개 데모를 준비하고 실제 사용 흐름을 평가하는 일입니다.</p>
-      <p class="credit">검증 근거 · 프로젝트 README와 성경 데이터 검증 문서</p>
-    </div>
-    <footer class="foot"><a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/#editions">웹 프로젝트 상세 보기</a><span>3 / 4</span></footer>
-  </section>
-  <section class="sheet" aria-labelledby="web-title">
-    <header class="mast"><span>jinkyu · 개발 포트폴리오</span><span>웹 탐색과 모션</span></header>
-    <div class="chapter">
-      <p class="kicker">포트폴리오 둘러보기</p>
-      <h2 id="web-title">개발 노트를 펼쳐 프로젝트 보기</h2>
-      <p>포트폴리오 홈의 개발 노트를 펼치면 소개와 개발 방식, 하루말씀과 규플의 프로젝트 페이지가 이어집니다.</p>
-    </div>
-    <div class="book-feature">
-      <figure>
-        <img src="../assets/book-obsidian-front.webp" alt="보랏빛이 새는 검은 흑요석 표면에 개발 노트와 jinkyu가 새겨진 표지">
-        <figcaption>별이 갇힌 흑요석 장정</figcaption>
-      </figure>
+
+  <section class="sheet" id="gyuple" aria-labelledby="gyuple-title">
+    <header class="mast"><span>김진규 · 개발 포트폴리오</span><span>프로젝트 02</span></header>
+    <div class="project-hero project-gyuple">
       <div>
-        <h3>표지를 열고 책장을 넘겨 보세요</h3>
-        <p>흑요석 표지를 누르면 책이 3D 모션으로 펼쳐집니다. 좌우로 밀거나 방향키로 책장을 넘긴 뒤 원하는 페이지를 누르면 소개나 프로젝트 상세 화면으로 이동합니다.</p>
-        <a href="https://noobcooder1.github.io/portfolio/">개발 노트 열기</a>
+        <p class="kicker">개인용 미디어 플레이어</p>
+        <h2 id="gyuple-title">규플</h2>
+        <p class="subtitle">폴더에 모아둔 음악과 영상을<br>모바일과 PC 브라우저에서 감상</p>
+        <p class="summary">음악과 영상을 탐색하고, 즐겨찾기와 플레이리스트를 관리하며, 앨범·LP 보기와 싱크 가사로 감상하는 앱입니다.</p>
+        <p class="tags">React · TypeScript · Fastify · SQLite</p>
+      </div>
+      <div class="capture-pair">
+        <figure>
+          <img class="phone" src="../assets/gyuple-album.webp" alt="앨범과 싱크 가사가 표시된 규플 모바일 화면">
+          <figcaption>앨범 보기</figcaption>
+        </figure>
+        <figure>
+          <img class="phone" src="../assets/gyuple-lp.webp" alt="레코드와 톤암이 표시된 규플 모바일 화면">
+          <figcaption>LP 보기</figcaption>
+        </figure>
       </div>
     </div>
-    <h3>수록 프로젝트</h3>
-    <div class="project-pair">
-      <article>
-        <h3>하루말씀</h3>
-        <p>성경을 세 언어로 읽고, 선택한 구절을 일기에 연결하는 웹 앱입니다.</p>
-        <a href="https://noobcooder1.github.io/portfolio/projects/haru-malsseum/">하루말씀 사례 보기</a>
-      </article>
-      <article>
-        <h3>규플</h3>
-        <p>내 폴더의 음악과 영상을 모바일과 PC 브라우저에서 재생하는 웹 플레이어입니다.</p>
-        <a href="https://noobcooder1.github.io/portfolio/projects/gyuple/">규플 사례 보기</a>
-      </article>
-    </div>
-    <p class="motion-note">홈의 ‘모션 효과’ 버튼으로 책이 펼쳐지고 책장이 넘어가는 효과를 끌 수 있습니다.</p>
+    <section class="block" aria-labelledby="queue-title">
+      <h3 id="queue-title">추가한 곡을 들은 뒤 원래 목록으로 복귀</h3>
+      <p>목록에서 A를 듣다가 X와 Y를 추가하면 두 곡이 먼저 재생되고, 대기열이 비면 원래 목록의 B로 돌아갑니다. 원래 재생 순서와 대기열을 분리해 저장하고, 새로고침하면 SQLite에 저장한 상태를 읽어 복원합니다.</p>
+    </section>
+    <section class="block" aria-labelledby="gyuple-check-title">
+      <h3 id="gyuple-check-title">샘플 미디어로 확인한 동작</h3>
+      <dl class="role">
+        <div><dt>대기열과 복귀</dt><dd>A → X → Y → B 순으로 재생되고, 새로고침 뒤에도 남은 대기열을 복원하는 것을 확인했습니다.</dd></div>
+        <div><dt>모바일 화면</dt><dd>320px와 390px에서 앨범·LP 보기의 조작부에 접근하고 가로 스크롤이 생기지 않는 것을 확인했습니다.</dd></div>
+      </dl>
+      <p class="note">검증은 샘플 미디어를 사용한 로컬 환경에서 진행했습니다.</p>
+    </section>
     <footer class="foot">
-      <div class="web-foot-links"><a href="https://noobcooder1.github.io/portfolio/">포트폴리오 홈</a><a href="https://noobcooder1.github.io/portfolio/projects/">프로젝트 목록</a></div>
+      <div class="foot-links"><a href="https://noobcooder1.github.io/portfolio/projects/gyuple/">규플 웹 사례 보기</a><a href="https://noobcooder1.github.io/portfolio/projects/gyuple/#demo">재생 과정 영상 보기</a></div>
       <span>4 / 4</span>
     </footer>
   </section>
