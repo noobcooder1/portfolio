@@ -12,6 +12,7 @@ import { clamp01 } from '../presets/easing';
  * 2) 페이지 클릭 시 포털 게이트, 볼류메트릭 광선, 충격파 링, 워프 터널을 그리는 전담 3D 이펙트 리그
  */
 export class PortalEffects3D {
+  public readonly floorGroup = new THREE.Group();
   public readonly group = new THREE.Group();
 
   // Floor / under-book arcane ring
@@ -55,8 +56,7 @@ export class PortalEffects3D {
     });
     this.floorSigilMesh = new THREE.Mesh(floorGeo, this.floorSigilMat);
     this.floorSigilMesh.rotation.x = -Math.PI / 2;
-    this.floorSigilMesh.position.y = -0.32;
-    this.group.add(this.floorSigilMesh);
+    this.floorGroup.add(this.floorSigilMesh);
 
     // 2. Scan Laser Line
     const laserGeo = new THREE.PlaneGeometry(2.3, 0.08);

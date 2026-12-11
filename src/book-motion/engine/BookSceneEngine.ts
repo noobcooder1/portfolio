@@ -262,6 +262,9 @@ export class BookSceneEngine {
     this.scene.add(this.particles.points);
 
     this.portalEffects = new PortalEffects3D();
+    // Keep the opening circle parallel to the floor while the book tilts.
+    this.portalEffects.floorGroup.position.y = this.floorMesh.position.y + 0.015;
+    this.scene.add(this.portalEffects.floorGroup);
     this.bookShakeGroup.add(this.portalEffects.group);
 
     this.bookRoot.add(this.bookShakeGroup);
@@ -1004,6 +1007,8 @@ export class BookSceneEngine {
     this.baseBookPos.set(bx, by, bz);
     this.baseBookRot.set(rx, ry, rz);
     this.applyBookTransform(clampedOpen);
+    this.portalEffects.floorGroup.position.x = bx;
+    this.portalEffects.floorGroup.position.z = bz;
 
     // Camera choreography (with optional mid-point spline arc & orbit sweep)
     const camT = evaluateEasing('easeInOutCubic', rawT);
