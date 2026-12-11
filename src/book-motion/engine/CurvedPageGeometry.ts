@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { clamp01 } from '../presets/easing';
 
+function gutterArch(distanceFromSpine: number, openAmount: number): number {
+  return openAmount * 0.088 * Math.pow(Math.sin(distanceFromSpine * Math.PI * 0.92), 0.85);
+}
+
 export interface SheetCurveParams {
   flipProgress: number; // 0 = right side resting, 1 = left side resting
   curlHeight: number;
@@ -129,7 +133,7 @@ export class CurvedSheetPair {
         const uNorm = c / cols; // 0 = spine, 1 = outer
 
         // Gutter arch at start/end when open
-        const gutterLift = openAmount * 0.085 * Math.sin(uNorm * Math.PI * 0.92);
+        const gutterLift = gutterArch(uNorm, openAmount);
 
         // Local phase lag so bottom corner peels earlier and top lags gracefully
         const cornerAdvance = (1 - vNorm) * (cornerPeel * 0.24 + twistPhase * 0.42);
@@ -311,7 +315,7 @@ export class RestingPageGeometry {
 
         // Open-book spine gutter arch + outer paper settle
         const arch =
-          openAmount * 0.088 * Math.pow(Math.sin(distFromSpine * Math.PI * 0.92), 0.85) +
+          gutterArch(distFromSpine, openAmount) +
           landingBounce * Math.sin(distFromSpine * Math.PI) * 0.45;
 
         // Portal suction dome effect when user clicks this page

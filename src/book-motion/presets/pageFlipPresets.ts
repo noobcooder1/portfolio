@@ -234,7 +234,7 @@ export const PAGE_FLIP_PRESETS: PageFlipPreset[] = [
       twistPhase: 0.28,
       flutterAmp: 0.04,
       flutterFreq: 12,
-      easing: 'easeOutBack',
+      easing: 'easeInOutCubic',
       multiPageCount: 2,
       multiPageStagger: 0.08,
       landingBounce: 0.075,

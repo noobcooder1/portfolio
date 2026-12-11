@@ -57,6 +57,7 @@ interface FlipAnimationJob {
   startSpread: number;
   targetSpread: number;
   revealedUnderneath: boolean;
+  landedSheets: number;
   completedLanding: boolean;
   trailAccum: number;
 }
@@ -155,7 +156,6 @@ export class BookSceneEngine {
   private readonly baseCamPos = new THREE.Vector3(0, 2.35, 5.75);
   private readonly baseBookRot = new THREE.Euler(0.3, 0, 0);
   private readonly baseBookPos = new THREE.Vector3(0, 0, 0);
-  private landingBounceDecay = 0;
 
   public readonly ready: Promise<void>;
   private animFrameId = 0;
@@ -660,6 +660,7 @@ export class BookSceneEngine {
       startSpread,
       targetSpread,
       revealedUnderneath: false,
+      landedSheets: 0,
       completedLanding: false,
       trailAccum: 0,
     };
@@ -820,8 +821,8 @@ export class BookSceneEngine {
     this.rightRestingMesh.visible = t > 0.16;
     this.leftRestingMesh.visible = t > 0.72;
 
-    this.rightRestingGeo.update(t, 0, this.landingBounceDecay);
-    this.leftRestingGeo.update(t, 0, this.landingBounceDecay);
+    this.rightRestingGeo.update(t);
+    this.leftRestingGeo.update(t);
   }
 
   private applyBookTransform(openAmt: number): void {
@@ -852,7 +853,6 @@ export class BookSceneEngine {
     this.activeJob = null;
     this.currentSpreadIndex = index;
     this.lifecycle = 'open';
-    this.landingBounceDecay = 0;
     this.hideAllTurningSheets();
     this.portalEffects.resetAll();
     this.applyOpenStateGeometry(1);
@@ -893,20 +893,14 @@ export class BookSceneEngine {
     this.lastTime = now;
     this.globalElapsed += dt;
 
-    if (this.landingBounceDecay > 0.0005) {
-      this.landingBounceDecay *= Math.exp(-8 * dt);
-      this.rightRestingGeo.update(this.openAmount, 0, this.landingBounceDecay);
-      this.leftRestingGeo.update(this.openAmount, 0, this.landingBounceDecay);
-    } else {
-      this.landingBounceDecay = 0;
-    }
-
-    if (this.activeJob) {
-      this.stepActiveJob(dt);
-    }
+    const job = this.activeJob;
+    if (job) this.stepActiveJob(dt);
 
     this.particles.update(dt, this.globalElapsed);
     this.composer.render();
+
+    // The reader fades back in after the final 3D frame has been drawn.
+    if (job?.kind === 'flip' && !this.activeJob) this.emitSnapshot(null);
   };
 
   private stepActiveJob(dt: number): void {
@@ -1125,20 +1119,15 @@ export class BookSceneEngine {
     const { preset, direction } = job;
     const rawT = clamp01(job.elapsed / preset.duration);
     const { physics, camera: camCfg, effects } = preset;
-    const count = Math.min(this.sheetPool.length, Math.max(1, physics.multiPageCount));
+    const distance = ((job.targetSpread - job.startSpread) * direction + this.totalSpreads) % this.totalSpreads;
+    const count = Math.max(1, Math.min(this.sheetPool.length, physics.multiPageCount, distance));
+    const origin = direction === 1 ? this.rightRestingMat : this.leftRestingMat;
+    const arrival = direction === 1 ? this.leftRestingMat : this.rightRestingMat;
 
-    // On start, switch the underlying resting page on the origin side so turning exposes next spread
+    // Lift the old leaf before revealing the page underneath it.
     if (!job.revealedUnderneath && rawT > 0.04) {
       job.revealedUnderneath = true;
-      if (direction === 1) {
-        // Turning from right -> left: right resting becomes target right page
-        this.rightRestingMat.map = this.getPageTexture(job.targetSpread * 2 + 1);
-        this.rightRestingMat.needsUpdate = true;
-      } else {
-        // Turning from left -> right: left resting becomes target left page
-        this.leftRestingMat.map = this.getPageTexture(job.targetSpread * 2);
-        this.leftRestingMat.needsUpdate = true;
-      }
+      origin.map = this.getPageTexture(job.targetSpread * 2 + (direction === 1 ? 1 : 0));
     }
 
     const totalSpan = 1 + (count - 1) * physics.multiPageStagger;
@@ -1150,46 +1139,37 @@ export class BookSceneEngine {
         continue;
       }
 
-      const sheetRaw = clamp01((rawT * totalSpan - i * physics.multiPageStagger));
-      if (sheetRaw <= 0 || sheetRaw >= 1) {
+      const sheetRaw = clamp01(rawT * totalSpan - i * physics.multiPageStagger);
+      if (sheetRaw <= 0) {
         slot.group.visible = false;
         continue;
       }
 
-      slot.group.visible = true;
-
-      // Map intermediate sheets and final sheet textures cleanly
-      const distance = Math.abs(job.targetSpread - job.startSpread);
       const spreadA = job.startSpread + direction * Math.floor(i * distance / count);
       const spreadB = job.startSpread + direction * Math.floor((i + 1) * distance / count);
+      const nextFace = this.getPageTexture(spreadB * 2 + (direction === 1 ? 0 : 1));
+      const progress = evaluateEasing(physics.easing, sheetRaw);
+      const hoverStrength = Math.min((physics.hoverPauseAtMid ?? 0) * 3, 0.9);
+      const hoverCurve = Math.sin(progress * 2 * Math.PI) / (2 * Math.PI);
+      const travel = clamp01(progress + hoverStrength * hoverCurve);
+
+      // As the new face settles, show the same page underneath it.
+      if (travel >= 0.94 && i >= job.landedSheets) {
+        arrival.map = nextFace;
+        job.landedSheets = i + 1;
+      }
+
+      slot.group.visible = sheetRaw < 1;
+      if (!slot.group.visible) continue;
 
       if (direction === 1) {
         slot.frontMat.map = this.getPageTexture(spreadA * 2 + 1);
-        slot.backMat.map = this.getPageTexture(spreadB * 2);
+        slot.backMat.map = nextFace;
       } else {
-        // Flipping left -> right: sheet starts on left (flipProgress 1 -> 0)
         slot.backMat.map = this.getPageTexture(spreadA * 2);
-        slot.frontMat.map = this.getPageTexture(spreadB * 2 + 1);
+        slot.frontMat.map = nextFace;
       }
-
-      // Optional mid-air hover pause (e.g. Arcane Rune Lift)
-      let shapedT = sheetRaw;
-      if (physics.hoverPauseAtMid && physics.hoverPauseAtMid > 0) {
-        const pause = physics.hoverPauseAtMid;
-        if (sheetRaw < 0.5 - pause * 0.5) {
-          shapedT = (sheetRaw / (0.5 - pause * 0.5)) * 0.48;
-        } else if (sheetRaw > 0.5 + pause * 0.5) {
-          shapedT = 0.52 + ((sheetRaw - (0.5 + pause * 0.5)) / (0.5 - pause * 0.5)) * 0.48;
-        } else {
-          const midLocal = (sheetRaw - (0.5 - pause * 0.5)) / pause;
-          shapedT = 0.48 + midLocal * 0.04;
-        }
-      }
-
-      let flipProgress = evaluateEasing(physics.easing, shapedT);
-      if (direction === -1) {
-        flipProgress = 1 - flipProgress;
-      }
+      const flipProgress = direction === 1 ? travel : 1 - travel;
 
       slot.pair.updateTurning({
         flipProgress,
@@ -1246,15 +1226,23 @@ export class BookSceneEngine {
     }
 
     if (rawT >= 1) {
-      this.hideAllTurningSheets();
-      this.currentSpreadIndex = job.targetSpread;
-      this.syncRestingSpreadTextures(this.currentSpreadIndex);
-      this.landingBounceDecay = physics.landingBounce;
-      this.activeJob = null;
-      this.lifecycle = 'open';
-      this.portalEffects.updateFlipScan(false, 1, effects.scanColor);
-      this.particles.setMode('idle', '#e6d8ff', 35);
-      this.emitSnapshot(null);
+      if (!job.completedLanding) {
+        job.completedLanding = true;
+        this.hideAllTurningSheets();
+        this.currentSpreadIndex = job.targetSpread;
+        this.syncRestingSpreadTextures(this.currentSpreadIndex);
+        this.portalEffects.updateFlipScan(false, 1, effects.scanColor);
+        this.particles.setMode('idle', '#e6d8ff', 35);
+      }
+
+      const settle = clamp01((job.elapsed - preset.duration) / 0.14);
+      const landedPage = direction === 1 ? this.leftRestingGeo : this.rightRestingGeo;
+      const bounce = physics.landingBounce * Math.sin(settle * Math.PI) * (1 - settle);
+      landedPage.update(this.openAmount, 0, bounce);
+      if (settle >= 1) {
+        this.activeJob = null;
+        this.lifecycle = 'open';
+      }
     }
   }
 

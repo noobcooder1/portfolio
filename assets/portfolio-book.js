@@ -93,7 +93,7 @@ if (portfolioBook) {
     if (sceneLoad) return sceneLoad;
 
     const size = pagesPerSpread();
-    const pending = import('./book-scene.js?v=floor-aura')
+    const pending = import('./book-scene.js?v=page-turn')
       .then(({ createPortfolioScene }) => {
         if (sceneLoad !== pending) return;
         return createPortfolioScene(sceneMount, flash, cover, pages, size === 1);
